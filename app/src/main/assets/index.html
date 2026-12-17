@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Daymark · Daily points</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9fc;color:#162746;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #e4eaf2}main,nav{width:min(840px,92%);margin:auto}nav,.line,.row,button,.brand,.icon{display:flex;align-items:center}nav{height:74px;gap:25px}.brand{margin-right:auto;gap:9px;font-size:23px;letter-spacing:-1px;font-weight:800}button{font:inherit;font-weight:600;color:inherit;border:0;background:none;cursor:pointer;justify-content:center;gap:7px;padding:9px;border-radius:11px}button:hover{background:#e9effc}nav button{height:100%;border-radius:0;color:#647089;border-bottom:3px solid transparent;padding:3px 4px 0}nav .on{color:#2859db;border-color:currentColor}main{padding:34px 0 60px}.line{justify-content:space-between;gap:8px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.2px}h2{font-size:22px;letter-spacing:-.7px}small,time{color:#586984;font-size:14px}time{font-weight:500}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#e5f0ff 32%,#c9e4ff);border-radius:24px;padding:28px 32px;margin:20px 0 32px}.art{position:absolute;height:100%;right:0;bottom:0;z-index:-1}.meter{width:47%}.score{font-size:54px;font-weight:750;letter-spacing:-2px;line-height:1.4}.goal{font-size:19px;font-weight:600;color:#47618b}.track{background:#cadbf4;height:12px;border-radius:10px;overflow:hidden;margin:7px 0 12px}.fill{height:100%;background:#315fe6;border-radius:10px;transition:width .35s}.edit{font-size:14px;background:#ffffffaa;padding:6px 10px}.meter p{font-size:15px;color:#385582}.primary,.add{background:#2958da;color:white}.primary{padding:11px 16px;font-size:15px}.primary:hover,.add:hover{background:#1943ba}.row{background:white;border:1px solid #e2e8f1;box-shadow:0 2px 4px #17366705;border-radius:16px;padding:16px 18px;gap:14px;margin-top:11px}.icon{width:48px;height:48px;border-radius:14px;justify-content:center;flex:none}.name{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;display:block;padding:4px;letter-spacing:-.2px}.name small{display:block;margin-top:4px;font-weight:450}.add,.minus{border-radius:50%;width:40px;height:40px;font-size:24px;font-weight:400}.minus{border:1px solid #dce4f1}.points{color:#2756c6;font-size:15px;font-weight:650}.more{color:#64738d}.section{margin-bottom:16px}dialog{border:none;border-radius:22px;color:inherit;width:min(420px,94%);padding:26px}dialog::backdrop{background:#10224666}label{display:block;font-weight:600;margin:18px 0 6px}input{width:100%;font:inherit;border:1px solid #cbd6e8;padding:12px;border-radius:10px}form .line:last-child{margin-top:24px}.danger{color:#b83243}details{display:block!important}summary{cursor:pointer}details p{margin-top:12px;overflow-wrap:anywhere}#warn{color:#b83243}.empty{margin-top:26px;color:#586984}
+@media(max-width:720px){.art{right:-55px;height:85%}.meter{width:55%}.hero{padding:22px}.row{gap:8px;padding:12px}.icon{width:40px;height:40px}}
+@media(max-width:560px){nav{gap:12px;height:62px}.brand{font-size:20px}main{padding-top:22px}h1{font-size:27px}.hero{padding:18px;margin:14px 0 24px}.art{height:57%;right:-32px}.meter{width:100%}.track,.meter p{width:54%}.score{font-size:44px}.goal{font-size:16px}.row{gap:5px;padding:11px 8px}.name{font-size:15px}.points{font-size:14px}.more{padding:5px}.minus,.add{width:34px;height:34px}.icon{width:34px;height:38px}.icon svg{width:21px}time{font-size:13px}.row:has(.minus) .icon{display:none}}
+
+.routines{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin:-12px 0 26px}
+.routine{background:white;border:1px solid #dde5f0;border-radius:16px;overflow:hidden;min-width:0}
+.routine summary{display:flex;align-items:center;gap:10px;padding:14px;font-weight:650;list-style:none}
+.routine summary::-webkit-details-marker{display:none}
+.routine summary:after{content:"";width:7px;height:7px;border:solid #586984;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 2px}
+.routine[open] summary:after{transform:rotate(225deg);margin-top:7px}
+.routine summary small{margin-left:auto;font-weight:600}
+.routine .icon{height:36px;width:36px;border-radius:12px;background:#fff2d6;color:#b56900}
+#pm .icon{background:#eceaff;color:#6450c1}
+.routine .done{color:#08775b}
+.checkline{display:flex;border-top:1px solid #edf1f7;align-items:center;padding:0 8px 0 16px}
+.checkline label{display:flex;gap:12px;align-items:center;margin:0;padding:13px 0;cursor:pointer;font-weight:500;flex:1;min-width:0;overflow-wrap:anywhere}
+.checkline input{accent-color:#225ad9;width:22px;height:22px;flex:none;margin:0}
+.checkline input:checked+span{color:#587066;text-decoration:line-through}
+.checkline button{width:44px;height:44px}
+.newcheck{color:#2859da;margin:4px;font-size:15px;min-height:42px}
+@media(max-width:680px){.routines{grid-template-columns:1fr;gap:8px;margin:-8px 0 22px}.routine summary{padding:10px 14px}}
+</style>
+<header><nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2958da"/><path d="M6 25 15 10 20 19 24 13 31 25H26L24 21 20 28 15 19 11 25Z" fill="white"/></svg>Daymark</div><button id="today" class="on">Today</button><button id="historyTab">History</button></nav></header>
+<main><p id="warn"></p><div class="line"><h1 id="heading">Today</h1><time id="date"></time></div>
+<section id="daily"><div class="hero">
+<svg class="art" viewBox="0 0 430 220" aria-hidden="true">
+<defs><linearGradient id="hill" x2=".2" y2="1"><stop stop-color="#558cea"/><stop offset="1" stop-color="#2453bb"/></linearGradient><linearGradient id="fade"><stop stop-color="#e5f0ff"/><stop offset="1" stop-color="#e5f0ff" stop-opacity="0"/></linearGradient></defs>
+<circle cx="340" cy="82" r="49" fill="#ffdb88"/>
+<path fill="#fff" opacity=".8" d="M64 103q2-9 14-9a18 18 0 0 1 34-2q16-1 18 11ZM363 104q3-10 14-8a15 15 0 0 1 29-3q14-1 15 11Z"/>
+<path stroke="#5274ac" fill="none" stroke-width="2" stroke-linecap="round" d="M157 62q6-1 10 5 3-7 10-8m5-14q5 0 8 4 3-5 8-6"/>
+<path d="M0 171 77 131 109 146 167 100 238 154 294 125 337 143 398 112 430 127V220H0" fill="#a4c8fa"/>
+<path fill="#78a9f0" d="M0 173 122 127 183 159 264 102 345 152 430 123V220H0"/>
+<path stroke="#253f79" stroke-width="3" d="M263 84V26"/><path fill="#fc704b" d="M264 26Q280 18 300 30L289 38 297 47Q282 39 264 46Z"/>
+<path fill="url(#hill)" d="M52 220 195 133 226 116 263 75 308 123 328 132 430 209V220"/>
+<path fill="#3567ca" d="M263 75 278 127 266 144 334 220H430V209L328 132 308 123Z"/>
+<path fill="#fff" d="M226 116 263 75 308 123 276 107 267 112 254 100 247 110Z"/>
+<path fill="#204a9e" d="M115 220Q189 192 260 194T430 144V220"/>
+<path fill="#427de2" d="M0 194Q114 157 203 193T343 220H0"/>
+<path fill="#173d87" d="M286 220Q351 197 430 181V220M368 203l9-18h-5l8-14h-4l8-18 8 18h-4l8 14h-5l9 18M345 209l9-17h-5l8-17 8 17h-5l9 17"/>
+<path fill="url(#fade)" d="M0 0H127V220H0Z"/></svg>
+<div class="meter"><div class="line"><b>Daily score</b><button class="edit" id="editGoal"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 13 14 2 18 6 7 17 2 18Z M11 5 15 9"/></svg>Edit goal</button></div>
+<div aria-live="polite"><span class="score" id="score"></span><span class="goal" id="goal"></span></div><div class="track"><div class="fill" id="fill"></div></div><p id="remaining"></p></div></div>
+<div class="routines" id="routines"><details class="routine" id="am"></details><details class="routine" id="pm"></details></div>
+<div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div></section><section id="past" hidden></section></main>
+<dialog id="modal"><form id="form"><div class="line"><h2 id="title"></h2><button type="button" id="cancel" aria-label="Close">✕</button></div><div id="fields"></div><div class="line"><button type="button" class="danger" id="remove">Delete task</button><button class="primary" id="save">Save</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id), key='daymark1', day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}, fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+let db,active=day(),historyOpen=false
+const saved=DaymarkStore.read()
+try{
+ if(saved===null)throw Error('Storage error')
+ if(saved!==''){
+   db=JSON.parse(saved)
+   if(!db?.days || !Array.isArray(db.tasks) || !Number.isInteger(db.goal))throw Error('Invalid data')
+ }
+}catch(error){
+ $('warn').textContent='Could not load your data. Close Daymark and try again. Your saved records have not been replaced.'
+ $('daily').hidden=true
+ throw error
+}
+db??={goal:100,tasks:[['Wash dishes','15 minutes',15],['Exercise','30 minutes',30],['Drink water','1 litre',10],['Read','20 minutes',20],['Tidy up','10 minutes',10]].map(([name,unit,points],id)=>({id,name,unit,points})),days:{}}
+let lastSaved=saved
+function persist(){
+ const json=JSON.stringify(db)
+ if(json===lastSaved||DaymarkStore.save(json)){
+   lastSaved=json
+   $('warn').textContent=''
+ }else $('warn').textContent='Changes could not be saved. Check storage space and tap Today to retry before closing.'
+}
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const paths=[
+'M3 12h18a9 8 0 0 1-18 0Zm5 9h8 M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M12 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0 M16 8h5m-2.5-2.5v5',
+'M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8',
+'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM9 14q0 3 3 3',
+'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+'M10 3Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-9ZM19 2v6m-3-3h6M19 16v5m-2-2h4',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6']
+function icon(name){let i=[/dish|wash/,/exercise|gym|run|walk/,/water|drink/,/read|book|study/,/tidy|clean/].findIndex(r=>r.test(name.toLowerCase()));if(i<0)i=5
+return '<span class="icon" style="background:'+['#ddf4ee','#ffebe1','#e1efff','#eee7ff','#fff3d5','#e5ecff'][i]+';color:'+['#118477','#cb5928','#2379dd','#8054ce','#b77a0a','#335fc5'][i]+'"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="'+paths[i]+'"/></svg></span>'}
+const sum=logs=>logs.reduce((a,t)=>a+t.points,0)
+const periods={am:'Start of day',pm:'End of day'}
+const symbols={am:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',pm:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'}
+function checklist(d){
+  db.lists??={am:['Keys in pocket','Laptop in bag','Lights off'],pm:['Shirt ironed','Laptop on charge','Keys by the door']}
+  d.checks??={}
+  for(const p of Object.keys(periods)){
+    const items=d.checks[p]??=db.lists[p].map(name=>({name,done:false}))
+    const count=items.filter(x=>x.done).length, complete=count>0&&count===items.length
+    $(p).innerHTML='<summary><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="'+symbols[p]+'"/></svg></span>'+periods[p]+'<small aria-live="polite" class="'+(complete?'done':'')+'">'+(complete?'✓ Done':count+' of '+items.length)+'</small></summary>'+
+      items.map((x,i)=>'<div class="checkline"><label><input type="checkbox" data-item="'+i+'" '+(x.done?'checked':'')+'><span>'+escapeText(x.name)+'</span></label><button class="more" data-change="'+i+'" aria-label="Edit item '+(i+1)+'">⋯</button></div>').join('')+
+      '<button class="newcheck" data-change="-1">+ Add item</button>'
+  }
+}
+function pastChecks(d){
+  if(!d.checks)return ''
+  return Object.keys(periods).map(p=>{
+    const items=d.checks[p]
+    return '<p><b>'+periods[p]+' · '+items.filter(x=>x.done).length+' of '+items.length+'</b></p>'+items.map(x=>'<p>'+(x.done?'✓ ':'○ ')+escapeText(x.name)+'</p>').join('')
+  }).join('')
+}
+function changeCheck(p,i,done){
+  if(day()!==active){render();return}
+  db.days[active].checks[p][i].done=done
+  render()
+}
+$('routines').onchange=e=>{
+  const input=e.target,p=input.closest('details').id
+  changeCheck(p,+input.dataset.item,input.checked)
+  $(p).querySelectorAll('input')[input.dataset.item]?.focus({preventScroll:true})
+}
+$('routines').onclick=e=>{
+  const b=e.target.closest('button')
+  if(b)editCheck(b.closest('details').id,+b.dataset.change)
+}
+function editCheck(p,i){
+  rollover()
+  const editing=i>=0
+  $('title').textContent=periods[p]
+  $('fields').innerHTML='<label for="checkName">Checklist item</label><input id="checkName" maxlength="100" required><p><small>Changes apply today and on future days. Checklists are separate from your score.</small></p>'
+  $('checkName').value=editing?db.lists[p][i]:''
+  $('checkName').oninput=()=>$('checkName').setCustomValidity('')
+  $('save').textContent=editing?'Save changes':'Add item'
+  $('remove').style.display=editing?'flex':'none'
+  $('remove').hidden=!editing
+  $('remove').textContent='Delete item'
+  function apply(name){
+    rollover()
+    const list=db.days[active].checks[p]
+    if(name===null)list.splice(i,1)
+    else if(!editing)list.push({name,done:false})
+    else if(name!==list[i].name)list[i]={name,done:false}
+    db.lists[p]=list.map(x=>x.name)
+    $('modal').close()
+    render()
+  }
+  $('remove').onclick=()=>{if(confirm('Delete this item from today and future days?'))apply(null)}
+  $('form').onsubmit=e=>{
+    e.preventDefault()
+    const input=$('checkName'),name=input.value.trim()
+    if(!name){input.setCustomValidity('Enter an item.');input.reportValidity();return}
+    apply(name)
+  }
+  $('modal').showModal()
+  $('checkName').focus()
+}
+function render(){
+active=day()
+let d=db.days[active]??={goal:db.goal,logs:[]},score=sum(d.logs)
+checklist(d)
+$('date').textContent=fmt(active).replace(/,? \d{4}$/,'')
+$('heading').textContent=historyOpen?'History':'Today'
+$('daily').hidden=historyOpen;$('past').hidden=!historyOpen
+$('today').classList.toggle('on',!historyOpen);$('historyTab').classList.toggle('on',historyOpen)
+$('score').textContent=score;$('goal').textContent=' / '+d.goal+' pts'
+$('fill').style.width=Math.min(100,score/d.goal*100)+'%'
+$('remaining').textContent=score>=d.goal?'Goal reached!'+(score>d.goal?' '+(score-d.goal)+' points over':''):(d.goal-score)+' points to go'
+$('tasks').innerHTML=db.tasks.map((t,i)=>{
+let n=d.logs.filter(l=>l.id===t.id).length,name=escapeText(t.name)
+return '<div class="row">'+icon(t.name)+'<button class="name" data-edit="'+i+'">'+name+'<small>'+escapeText(t.unit)+(n?(t.unit?' · ':'')+n+'× today':'')+'</small></button><span class="points">+'+t.points+' pts</span><button class="more" aria-label="Edit task" data-edit="'+i+'">⋯</button>'+(n?'<button class="minus" aria-label="Undo last completion" data-minus="'+i+'">−</button>':'')+'<button class="add" aria-label="Log completion" data-plus="'+i+'">+</button></div>'
+}).join('')||'<p class="empty">Add a task to start earning points.</p>'
+$('past').innerHTML=Object.keys(db.days).sort().reverse().map(k=>{let {logs,goal}=db.days[k];return '<details class="row"><summary>'+fmt(k)+' · <b>'+sum(logs)+' / '+goal+' pts</b></summary>'+(logs.map(l=>'<p>'+escapeText(l.name)+' '+escapeText(l.unit)+' · +'+l.points+' pts</p>').join('')||'<p>No tasks logged.</p>')+pastChecks(db.days[k])+'</details>'}).join('')
+persist()
+}
+$('tasks').onclick=e=>{
+let b=e.target.closest('button');if(!b)return
+let {edit,plus,minus}=b.dataset,t=db.tasks[edit??plus??minus]
+if(edit!=null)return openForm(t)
+let logs=(db.days[day()]??={goal:db.goal,logs:[]}).logs
+if(plus!=null)logs.push({...t});else{let i=logs.map(l=>l.id).lastIndexOf(t.id);if(i>=0)logs.splice(i,1)}
+render()
+}
+function openForm(t,isGoal=false){
+$('remove').textContent='Delete task'
+$('title').textContent=isGoal?'Edit daily goal':t?'Edit task':'Add task'
+$('remove').hidden=!t;$('remove').style.display=t?'flex':'none'
+$('fields').innerHTML=(isGoal?'':'<label for="taskName">Task name</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
+if(!isGoal){$('taskName').value=t?.name??'';$('unit').value=t?.unit??''}
+$('value').value=isGoal?db.goal:t?.points??10
+$('save').textContent=isGoal?'Save goal':t?'Save changes':'Add task'
+$('remove').onclick=()=>{if(confirm('Delete this task? Previously earned points will stay in your score.')){db.tasks=db.tasks.filter(x=>x!==t);$('modal').close();render()}}
+$('form').onsubmit=e=>{e.preventDefault();let points=+$('value').value
+if(isGoal){db.goal=points;if(db.days[day()])db.days[day()].goal=points}
+else{let data={name:$('taskName').value.trim(),unit:$('unit').value.trim(),points};if(t)Object.assign(t,data);else db.tasks.push({...data,id:Date.now()})}
+$('modal').close();render()}
+$('modal').showModal()
+}
+$('cancel').onclick=()=>$('modal').close()
+$('editGoal').onclick=()=>openForm(null,true);$('create').onclick=()=>openForm()
+$('historyTab').onclick=()=>{historyOpen=true;render()};$('today').onclick=()=>{historyOpen=false;render()}
+function rollover(){if(day()!==active)render()}
+setInterval(rollover,10000);document.addEventListener('visibilitychange',rollover)
+
+render()
+</script></html>
