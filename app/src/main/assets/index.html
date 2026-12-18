@@ -35,7 +35,8 @@ time{text-align:right;font-weight:500}
 .track{height:10px;background:#bce5da;border-radius:9px;overflow:hidden;margin:14px 0 8px}
 .fill{height:100%;border-radius:9px;background:var(--teal);transition:width .3s}
 .meter p{font-weight:550;font-size:14px}
-.section{margin:14px 0 2px}
+.section{margin:20px 0 0;flex-wrap:wrap}
+.description{font-size:15px;line-height:1.4;color:var(--muted);margin:3px 0 12px}
 .primary,.add{background:var(--teal);color:white}
 .primary{padding:10px 16px}
 .primary:hover,.add:hover{background:#005747}
@@ -136,9 +137,12 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 <section id="daily"><div class="hero">
 <svg class="art" aria-hidden="true" viewBox="0 0 208 142"><path fill="#006345" d="M4 107C4 50 48 5 104 5C160 5 204 50 204 107Q202 132 104 132Q6 132 4 107Z"/><path fill="#ffffff" d="M0 108Q20 77 56 70Q66 53 77 50L59 15L65 12L84 48Q104 45 124 48L143 12L149 15L131 50Q144 55 152 70Q186 76 208 108L205 116Q182 83 147 76Q136 55 123 55Q104 52 85 55Q71 56 61 76Q24 84 3 116Z"/><path fill="#101411" d="M29 126Q55 70 104 70Q153 70 179 126Q104 140 29 126Z"/><path fill="#ffffff" d="M64 131C60 60 148 60 144 131Z"/><path fill="#101411" d="M81 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M118 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M95 112Q94 108 98 110Q104 117 110 110Q114 108 113 112Q104 124 95 112Z"/><path fill="#ffffff" d="M38 138C34 105 77 105 76 138Z M132 138C130 105 173 105 170 138Z"/><path fill="#006345" d="M41 132C41 110 73 110 73 132Q72 141 63 135Q57 142 51 135Q41 141 41 132Z M135 132C135 110 167 110 167 132Q166 141 157 135Q151 142 145 135Q135 141 135 132Z"/></svg><div class="meter"><div class="line"><b>Daily score</b><button class="edit" id="editGoal" aria-label="Edit daily goal"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 13 14 2 18 6 7 17 2 18Z M11 5 15 9"/></svg></button></div>
 <div aria-live="polite"><span class="score" id="score"></span><span class="goal" id="goal"></span></div></div></div><div class="track"><div class="fill" id="fill"></div></div><p id="remaining"></p>
+<h2 class="section">Daily Essentials</h2>
+<p class="description">Things you absolutely can’t forget.</p>
 <div class="routines" id="routines"><details class="routine" id="am"></details><details class="routine" id="pm"></details></div>
-<div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div>
+<div class="line section"><h2>Daily Wins</h2><button class="primary" id="create">＋ Add win</button></div><p class="description">Things that make your day or life better.</p><div id="tasks"></div>
 <div class="line section"><h2>Projects</h2><button id="addProject">＋ Add project</button></div>
+<p class="description">The bigger things you’re working towards.</p>
 <div id="projectList"><div id="ongoing"></div><details id="expired" hidden><summary id="expiredCount"></summary><div id="expiredList"></div></details><details id="finished" hidden><summary id="finishedCount"></summary><div id="completeList"></div></details></div></section><section id="historyView" hidden>
 <div class="calendar">
 <div class="line"><button id="prev" aria-label="Previous month">‹</button><h2 id="monthTitle" aria-live="polite"></h2><button id="next" aria-label="Next month">›</button></div>
@@ -149,19 +153,19 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 <dialog id="options" class="help"><div class="line"><h2>Settings</h2><button id="closeOptions" aria-label="Close settings">✕</button></div>
 <button id="goalShortcut" class="newcheck">Edit daily goal</button>
 <button id="helpButton" class="newcheck">Help &amp; instructions</button>
-<p><small>EMerja 0.5.0<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
+<p><small>EMerja 0.5.1<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
 <dialog class="help" id="guide"><div class="line"><h2>Using EMerja</h2><button id="endHelp" aria-label="Close help">✕</button></div>
 <details open><summary>Set your daily goal</summary><p>Tap the pencil beside Daily score. Choose how many points make a successful day for you. Changes apply today and going forward.</p></details>
-<details><summary>Log a daily task</summary><p>Choose Add task, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a task name to edit or remove it.</p></details>
+<details><summary>Log Daily Wins</summary><p>Under Daily Wins, choose Add win, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a win’s name to edit or remove it.</p></details>
 <details><summary>Score a project</summary><p>Use either points field or both. With 10,000 progress points and 500 completion points, reaching 50% earns 5,000. Finishing later earns the remaining 5,000 plus 500. Enter zero progress points to earn only at completion.</p><p>Tap Update to enter the total percentage complete. Fractions carry forward. You can correct today’s entry down to your starting percentage. Find today’s finished projects under Completed. Progress points lock once you start. Completion points lock at 100%.</p><p>Tap a project name to edit it. You can log progress through the expiry date. After that, extend or clear the date under Expired to resume. Earned points stay in History.</p></details>
-<details><summary>Schedule a checklist item</summary><p>Open Start of day or End of day and tap Add item or ⋯. Choose one or more days. Leave the limit blank to keep repeating, or enter the number of scheduled dates, including today if selected. Skipped dates count too.</p><p>Changing days or the limit starts a new count today. Look under Other schedules to edit items that aren’t due or restart an ended schedule. Checklists reset at local midnight and don’t affect points.</p></details>
-<details><summary>Read your calendar</summary><p>In History, a green tick means you met that day’s points goal. Tap a recorded date for details. Removing a task or project keeps its logged points. Your score starts fresh each day. Projects carry on.</p></details></dialog>
+<details><summary>Schedule Daily Essentials</summary><p>Under Daily Essentials, open Start of day or End of day and tap Add item or ⋯. Choose one or more days. Leave the limit blank to keep repeating, or enter the number of scheduled dates, including today if selected. Skipped dates count too.</p><p>Changing days or the limit starts a new count today. Look under Other schedules to edit items that aren’t due or restart an ended schedule. Checklists reset at local midnight and don’t affect points.</p></details>
+<details><summary>Read your calendar</summary><p>In History, a green tick means you met that day’s points goal. Tap a recorded date for details. Removing a daily win or project keeps its logged points. Your score starts fresh each day. Projects carry on.</p></details></dialog>
 <dialog id="projectDialog"><form id="projectForm">
 <div class="line"><h2 id="projectTitle"></h2><button type="button" id="projectClose" aria-label="Close">✕</button></div>
 <div id="projectText"></div><p id="preview" aria-live="polite"></p>
 <div class="line"><button id="projectDelete" type="button" class="danger">Remove</button><button class="primary" id="projectSave">Save</button></div>
 </form></dialog>
-<dialog id="modal"><form id="form"><div class="line"><h2 id="title"></h2><button type="button" id="cancel" aria-label="Close">✕</button></div><div id="fields"></div><div class="line"><button type="button" class="danger" id="remove">Delete task</button><button class="primary" id="save">Save</button></div></form></dialog>
+<dialog id="modal"><form id="form"><div class="line"><h2 id="title"></h2><button type="button" id="cancel" aria-label="Close">✕</button></div><div id="fields"></div><div class="line"><button type="button" class="danger" id="remove">Delete win</button><button class="primary" id="save">Save</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id), key='daymark1', day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}, fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
 let db,active=day(),historyOpen=false
@@ -346,7 +350,7 @@ function renderCalendar(){
   }
   $('calendar').innerHTML=cells
   $('wins').textContent='✓ Goal reached on '+wins+(wins===1?' day':' days')
-  $('past').innerHTML=Object.keys(db.days).filter(k=>k.startsWith(shownMonth+'-')&&k<=active).sort().reverse().map(k=>{let {logs,goal}=db.days[k];return '<details class="row" id="record-'+k+'"><summary>'+fmt(k)+' · <b>'+sum(logs)+' / '+goal+' pts</b></summary>'+(logs.map(l=>'<p>'+escapeText(l.name)+' '+escapeText(l.unit)+' · +'+l.points+' pts</p>').join('')||'<p>No tasks logged.</p>')+pastChecks(db.days[k])+'</details>'}).join('') || '<p class="empty">No days recorded this month.</p>'
+  $('past').innerHTML=Object.keys(db.days).filter(k=>k.startsWith(shownMonth+'-')&&k<=active).sort().reverse().map(k=>{let {logs,goal}=db.days[k];return '<details class="row" id="record-'+k+'"><summary>'+fmt(k)+' · <b>'+sum(logs)+' / '+goal+' pts</b></summary>'+(logs.map(l=>'<p>'+escapeText(l.name)+' '+escapeText(l.unit)+' · +'+l.points+' pts</p>').join('')||'<p>No wins or project progress logged.</p>')+pastChecks(db.days[k])+'</details>'}).join('') || '<p class="empty">No days recorded this month.</p>'
 }
 // Store one snapshot per project per day. Cumulative whole points prevent
 // rounding drift even when the project's value is not divisible by 100.
@@ -503,7 +507,7 @@ $('remaining').textContent=score>=d.goal?'Goal reached!'+(score>d.goal?' '+(scor
 $('tasks').innerHTML=db.tasks.map((t,i)=>{
 let n=d.logs.filter(l=>l.id===t.id).length,name=escapeText(t.name)
 return '<div class="row'+(n?' repeated':'')+'">'+icon(t.name)+'<button class="name" data-edit="'+i+'">'+name+'<small>'+escapeText(t.unit)+(n?(t.unit?' · ':'')+n+'× today':'')+'</small></button><span class="points">+'+t.points+' pts</span>'+(n?'<button class="minus" aria-label="Undo last completion" data-minus="'+i+'">−</button>':'')+'<button class="add" aria-label="Log completion" data-plus="'+i+'">+</button></div>'
-}).join('')||'<p class="empty">Add a task to start earning points.</p>'
+}).join('')||'<p class="empty">Add a win to start earning points.</p>'
 if(historyOpen)renderCalendar()
 persist()
 }
@@ -516,14 +520,14 @@ if(plus!=null)logs.push({...t});else{let i=logs.map(l=>l.id).lastIndexOf(t.id);i
 render()
 }
 function openForm(t,isGoal=false){
-$('remove').textContent='Delete task'
-$('title').textContent=isGoal?'Edit daily goal':t?'Edit task':'Add task'
+$('remove').textContent='Delete win'
+$('title').textContent=isGoal?'Edit daily goal':t?'Edit win':'Add win'
 $('remove').hidden=!t;$('remove').style.display=t?'flex':'none'
-$('fields').innerHTML=(isGoal?'':'<label for="taskName">Task name</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
+$('fields').innerHTML=(isGoal?'':'<label for="taskName">Daily win</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
 if(!isGoal){$('taskName').value=t?.name??'';$('unit').value=t?.unit??''}
 $('value').value=isGoal?db.goal:t?.points??10
-$('save').textContent=isGoal?'Save goal':t?'Save changes':'Add task'
-$('remove').onclick=()=>{if(confirm('Delete this task? Previously earned points will stay in your score.')){db.tasks=db.tasks.filter(x=>x!==t);$('modal').close();render()}}
+$('save').textContent=isGoal?'Save goal':t?'Save changes':'Add win'
+$('remove').onclick=()=>{if(confirm('Delete this win? Previously earned points will stay in your score.')){db.tasks=db.tasks.filter(x=>x!==t);$('modal').close();render()}}
 $('form').onsubmit=e=>{e.preventDefault();let points=+$('value').value
 if(isGoal){db.goal=points;if(db.days[day()])db.days[day()].goal=points}
 else{let data={name:$('taskName').value.trim(),unit:$('unit').value.trim(),points};if(t)Object.assign(t,data);else db.tasks.push({...data,id:Date.now()})}
