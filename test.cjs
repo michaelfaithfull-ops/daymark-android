@@ -249,3 +249,41 @@ run=launch()
 assert.match(run("pastChecks(db.days['2027-01-04'])"),/Work &lt;bag&gt; · 1 of 1.*✓ Keys/)
 assert.equal(run('Object.values(db.customLists).join()'),'Gym')
 console.log('Passed custom checklist creation, duplicate protection, schedules, independent ticks, restart, rename, deletion and history.')
+
+date='2027-01-06T09:00:00'
+run("rollover();const gym=Object.keys(db.customLists)[0];editCheck(gym,0);$('work').onclick();$('limit').value=3"+submit)
+run("changeCheck(gym,0,true);changeCheck('am',0,true);archiveList(gym);archiveList('am');archiveList('pm')")
+assert.equal(run("$('am').hidden"),true)
+assert.equal(run("$('archiveTitle').textContent"),'Archived checklists (3)')
+assert.match(run('pastChecks(db.days[active])'),/Gym · 1 of 1.*✓ Keys/)
+run=launch()
+run("const gym=Object.keys(db.customLists)[0];restoreList('am');restoreList(gym)")
+assert.equal(run("db.days[active].checks.am[0].done"),true)
+assert.equal(run("db.days[active].checks[gym][0].done"),true)
+assert.equal(run("$(gym).open"),true)
+run('archiveList(gym)')
+const archivedDay=JSON.parse(saved).days['2027-01-06']
+date='2027-01-07T10:00:00'
+run('rollover()')
+assert.doesNotMatch(run('pastChecks(db.days[active])'),/Gym|End of day/)
+assert.equal(run('db.days[active].checks[gym]'),undefined)
+date='2027-01-11T10:00:00'
+run("rollover();restoreList(gym);restoreList('pm')")
+assert.equal(run('db.days[active].checks[gym][0].done'),false)
+assert.equal(run('db.lists[gym][0].paused'),2)
+assert.match(run("schedule(db.lists[gym][0],active).label"),/2 of 3/)
+assert.equal(run("$('archiveBox').hidden"),true)
+assert.deepEqual(JSON.parse(saved).days['2027-01-06'],archivedDay)
+run("archiveList(gym)")
+date='2027-01-16T10:00:00'
+run("rollover();restoreList(gym)")
+assert.equal(run('db.days[active].checks[gym].length'),0)
+date='2027-01-18T10:00:00'
+run('rollover()')
+assert.match(run("schedule(db.lists[gym][0],active).label"),/3 of 3/)
+date='2027-01-19T10:00:00'
+run("rollover();archiveList(gym);restoreList(gym)")
+assert.equal(run("schedule(db.lists[gym][0],active).ended"),true)
+run("editCheck(gym,0)"+submit)
+assert.match(run("schedule(db.lists[gym][0],active).label"),/1 of 3/)
+console.log('Passed archive and restore, restart, built-in and custom lists, same-day ticks, history, repeated pauses and weekday limits.')
