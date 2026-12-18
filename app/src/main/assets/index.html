@@ -130,12 +130,13 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 #expired summary{padding:14px 0;font-weight:600}
 #projectForm input{min-width:0}
 #form>.line{flex-wrap:wrap}
-#iconPanel{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:0 9px}
-#iconSummary,#iconPreview{display:flex;align-items:center;gap:6px;min-height:48px;color:var(--teal);font-weight:600}
-#iconSummary{justify-content:space-between;cursor:pointer;list-style:none}
+#iconPanel{margin-top:14px;border:1px solid #a3bab5;border-radius:12px;padding:0 10px}
+#iconSummary{display:flex;align-items:center;gap:10px;min-height:54px;color:var(--teal);font-weight:600;cursor:pointer;list-style:none}
+#iconPreview .icon{background:var(--mint);width:36px;height:36px;border-radius:10px}
 #iconSummary::-webkit-details-marker{display:none}
-#iconSummary:after{content:'⌄';font-size:20px;padding:0 5px}
-#iconPanel[open] #iconSummary:after{transform:rotate(180deg)}
+#iconSummary:after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 7px 4px auto;flex:none}
+#iconPanel[open] #iconSummary:after{transform:rotate(225deg);margin-bottom:-4px}
+#iconStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 2px 10px}
 #choices button{min-height:48px;padding:0;background:#f3f8f5;color:var(--teal);position:relative}
 #choices [data-choice=auto]{grid-column:1/-1}
@@ -165,10 +166,10 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 <dialog id="options" class="help"><div class="line"><h2>Settings</h2><button id="closeOptions" aria-label="Close settings">✕</button></div>
 <button id="goalShortcut" class="newcheck">Edit daily goal</button>
 <button id="helpButton" class="newcheck">Help &amp; instructions</button>
-<p><small>EMerja 0.6.0<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
+<p><small>EMerja 0.6.1<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
 <dialog class="help" id="guide"><div class="line"><h2>Using EMerja</h2><button id="endHelp" aria-label="Close help">✕</button></div>
 <details open><summary>Set your daily goal</summary><p>Tap the pencil beside Daily score. Choose how many points make a successful day for you. Changes apply today and going forward.</p></details>
-<details><summary>Log Daily Wins</summary><p>Under Daily Wins, choose Add win, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a win’s name to edit or remove it.</p><p>Tap the icon below the name to choose a picture. Automatic suggests one as you type and uses a tick for unfamiliar names. Choose Automatic again to clear a manual choice.</p></details>
+<details><summary>Log Daily Wins</summary><p>Under Daily Wins, choose Add win, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a win’s name to edit or remove it.</p><p>Tap Choose icon, then tap a picture. Automatic suggests one as you type and uses a tick for unfamiliar names. Choose Automatic again to clear a manual choice.</p></details>
 <details><summary>Score a project</summary><p>Use either points field or both. With 10,000 progress points and 500 completion points, reaching 50% earns 5,000. Finishing later earns the remaining 5,000 plus 500. Enter zero progress points to earn only at completion.</p><p>Tap Update to enter the total percentage complete. Fractions carry forward. You can correct today’s entry down to your starting percentage. Find today’s finished projects under Completed. Progress points lock once you start. Completion points lock at 100%.</p><p>Tap a project name to edit it. You can log progress through the expiry date. After that, extend or clear the date under Expired to resume. Earned points stay in History.</p></details>
 <details><summary>Schedule Daily Essentials</summary><p>Under Daily Essentials, open Start of day or End of day and tap Add item or ⋯. Choose one or more days. Leave the limit blank to keep repeating, or enter the number of scheduled dates, including today if selected. Skipped dates count too.</p><p>Changing days or the limit starts a new count today. Look under Other schedules to edit items that aren’t due or restart an ended schedule. Checklists reset at local midnight and don’t affect points.</p></details>
 <details><summary>Read your calendar</summary><p>In History, a green tick means you met that day’s points goal. Tap a recorded date for details. Removing a daily win or project keeps its logged points. Your score starts fresh each day. Projects carry on.</p></details></dialog>
@@ -254,7 +255,8 @@ function setupIcons(initial){
   const input=$('taskName'),panel=$('iconPanel')
   function preview(){
     const k=iconKey(input.value,selected)
-    $('iconPreview').innerHTML=icon('',k)+(selected==='auto'?'Auto · ':'')+icons[k][0]
+    $('iconPreview').innerHTML=icon('',k)
+    $('iconStatus').textContent=(selected==='auto'?'Automatic, ':'Selected, ')+icons[k][0]
   }
   function refresh(){
     preview()
@@ -597,7 +599,7 @@ function openForm(t,isGoal=false){
 $('remove').textContent='Delete win'
 $('title').textContent=isGoal?'Edit daily goal':t?'Edit win':'Add win'
 $('remove').hidden=!t;$('remove').style.display=t?'flex':'none'
-$('fields').innerHTML=(isGoal?'':'<label for="taskName">Daily win</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><details id="iconPanel"><summary id="iconSummary"><span id="iconPreview" aria-live="polite"></span></summary><div id="choices" role="group" aria-label="Daily Win icons"></div></details><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
+$('fields').innerHTML=(isGoal?'':'<label for="taskName">Daily win</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><details id="iconPanel"><summary id="iconSummary"><span id="iconPreview"></span>Choose icon<span id="iconStatus" aria-live="polite"></span></summary><div id="choices" role="group" aria-label="Daily Win icons"></div></details><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
 let getIcon
 if(!isGoal){$('taskName').value=t?.name??'';$('unit').value=t?.unit??'';getIcon=setupIcons(t?.icon)}
 $('value').value=isGoal?db.goal:t?.points??10

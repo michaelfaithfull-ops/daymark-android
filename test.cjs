@@ -196,14 +196,20 @@ for(const [name,key] of Object.entries({'Wash dishes':'dishes','Wash clothes':'l
   assert.equal(run('iconKey('+JSON.stringify(name)+')'),key)
 run(`function pick(choice){$('choices').onclick({target:{closest:()=>({dataset:{choice}})}})}
 openForm();$('taskName').value='Walk';$('taskName').oninput();$('unit').value='10 min';$('value').value=15`)
-assert.match(run("$('iconPreview').innerHTML"),/Walk or run/)
+assert.match(run("$('fields').innerHTML"),/Choose icon/)
+assert.equal(run("$('iconStatus').textContent"),'Automatic, Walk or run')
+assert.equal(run("$('iconPreview').innerHTML"),run("icon('Walk')"))
 assert.equal(run("$('choices').innerHTML.match(/<button/g).length"),33)
 for(const key of run("iconKeys")){
   run("pick("+JSON.stringify(key)+")")
-  assert.equal(run("$('iconPreview').innerHTML"),run("icon('',"+JSON.stringify(key)+")+icons["+JSON.stringify(key)+"][0]"))
+  const k=JSON.stringify(key)
+  assert.equal(run("$('iconPreview').innerHTML"),run("icon('',"+k+")"))
+  assert.equal(run("$('iconStatus').textContent"),'Selected, '+run("icons["+k+"][0]"))
+  assert.equal(run("$('choices').innerHTML").match(/aria-pressed="true"/g).length,1)
+  assert.equal(run("$('iconPanel').open"),false)
 }
 run("pick('turtle');$('taskName').value='Read';$('taskName').oninput()")
-assert.match(run("$('iconPreview').innerHTML"),/EMerja turtle/)
+assert.equal(run("$('iconStatus').textContent"),'Selected, EMerja turtle')
 run("$('form').onsubmit({preventDefault(){}})")
 run=launch()
 assert.equal(run("db.tasks.at(-1).icon"),'turtle')
