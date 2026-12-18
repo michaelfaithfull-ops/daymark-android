@@ -4,7 +4,11 @@ import android.app.Activity;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
 import android.webkit.*;
 import android.widget.TextView;
 import java.io.*;
@@ -36,14 +40,33 @@ public final class MainActivity extends Activity {
                 }
             });
             page.addJavascriptInterface(store, "DaymarkStore");
-            page.setOnApplyWindowInsetsListener((v, w) -> {
-                v.setPadding(w.getSystemWindowInsetLeft(), w.getSystemWindowInsetTop(),
-                    w.getSystemWindowInsetRight(), w.getSystemWindowInsetBottom());
-                return w;
-            });
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            getWindow().setStatusBarColor(0xffffffff);
-            setContentView(page);
+            // Resize the WebView itself. Padding its document surface does not
+            // reliably move the page below the status bar on edge-to-edge phones.
+            FrameLayout frame = new FrameLayout(this);
+            frame.setBackgroundColor(0xffffffff);
+            frame.addView(page, new FrameLayout.LayoutParams(-1, -1));
+            if (Build.VERSION.SDK_INT >= 30) {
+                getWindow().setDecorFitsSystemWindows(false);
+                frame.setOnApplyWindowInsetsListener((view, insets) -> {
+                    android.graphics.Insets safe = insets.getInsets(
+                            WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                            | WindowInsets.Type.ime());
+                    view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                    return WindowInsets.CONSUMED;
+                });
+            } else {
+                // Older versions fit the content to the system bars by default.
+                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                getWindow().setStatusBarColor(0xffffffff);
+            }
+            setContentView(frame);
+            if (Build.VERSION.SDK_INT >= 30) {
+                WindowInsetsController controller = getWindow().getInsetsController();
+                int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                if (controller != null) controller.setSystemBarsAppearance(light, light);
+                frame.requestApplyInsets();
+            }
             page.loadDataWithBaseURL("https://daymark.invalid/", buffer.toString("UTF-8"),
                                       "text/html", "UTF-8", null);
         } catch (IOException | RuntimeException failure) {

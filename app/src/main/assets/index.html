@@ -23,6 +23,22 @@
 .checkline button{width:44px;height:44px}
 .newcheck{color:#2859da;margin:4px;font-size:15px;min-height:42px}
 @media(max-width:680px){.routines{grid-template-columns:1fr;gap:8px;margin:-8px 0 22px}.routine summary{padding:10px 14px}}
+.calendar{background:white;border:1px solid #dfe6f1;border-radius:20px;padding:16px;margin:16px 0 22px}
+.calendar h2{font-size:19px;text-align:center}
+.calendar .line button{width:44px;height:44px;color:#2859db;font-size:26px}
+.calendar button:disabled{color:#bac5d6;background:none;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:10px 0 14px}
+.grid small{font-size:13px;padding:5px 0}
+.grid button{padding:0;min-height:46px;flex-direction:column;gap:0;background:#f0f4fb;font-size:15px;line-height:20px;position:relative}
+.grid .won{background:#d8f5e9;color:#086249}
+.grid .won span{font-size:14px;font-weight:800;line-height:15px}
+.grid .current{outline:2px solid #2859db;outline-offset:-2px}
+.grid button:enabled:hover,.grid button:focus-visible{box-shadow:inset 0 0 0 2px #2859db}
+.legend{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.legend b{color:#086249;font-size:14px}
+#past details[open]{border-color:#92b2ff}
+@media(max-width:420px){.calendar{padding:10px}.grid{gap:3px}.grid button{min-height:43px}.grid small{font-size:12px}.calendar h2{font-size:17px}}
+@media(max-width:350px){nav{gap:6px;font-size:14px}.brand{gap:5px;font-size:18px}}
 </style>
 <header><nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2958da"/><path d="M6 25 15 10 20 19 24 13 31 25H26L24 21 20 28 15 19 11 25Z" fill="white"/></svg>Daymark</div><button id="today" class="on">Today</button><button id="historyTab">History</button></nav></header>
 <main><p id="warn"></p><div class="line"><h1 id="heading">Today</h1><time id="date"></time></div>
@@ -45,7 +61,12 @@
 <div class="meter"><div class="line"><b>Daily score</b><button class="edit" id="editGoal"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 13 14 2 18 6 7 17 2 18Z M11 5 15 9"/></svg>Edit goal</button></div>
 <div aria-live="polite"><span class="score" id="score"></span><span class="goal" id="goal"></span></div><div class="track"><div class="fill" id="fill"></div></div><p id="remaining"></p></div></div>
 <div class="routines" id="routines"><details class="routine" id="am"></details><details class="routine" id="pm"></details></div>
-<div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div></section><section id="past" hidden></section></main>
+<div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div></section><section id="historyView" hidden>
+<div class="calendar">
+<div class="line"><button id="prev" aria-label="Previous month">‹</button><h2 id="monthTitle" aria-live="polite"></h2><button id="next" aria-label="Next month">›</button></div>
+<div id="calendar" class="grid"></div>
+<div class="legend"><b id="wins"></b><small>Tap a recorded day for details</small></div></div>
+<div id="past"></div></section></main>
 <dialog id="modal"><form id="form"><div class="line"><h2 id="title"></h2><button type="button" id="cancel" aria-label="Close">✕</button></div><div id="fields"></div><div class="line"><button type="button" class="danger" id="remove">Delete task</button><button class="primary" id="save">Save</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id), key='daymark1', day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}, fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
@@ -147,13 +168,56 @@ function editCheck(p,i){
   $('modal').showModal()
   $('checkName').focus()
 }
+let shownMonth = active.slice(0,7)
+function moveMonth(delta){
+  const date = new Date(shownMonth+'-01T12:00')
+  date.setMonth(date.getMonth()+delta)
+  const next = date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')
+  if(next>active.slice(0,7)||next<'1000-01')return
+  shownMonth=next
+  renderCalendar()
+}
+$('prev').onclick=()=>moveMonth(-1)
+$('next').onclick=()=>moveMonth(1)
+$('calendar').onclick=e=>{
+  const key=e.target.closest('button')?.dataset.date
+  if(!key)return
+  const row=$('record-'+key)
+  row.open=true
+  row.querySelector('summary').focus({preventScroll:true})
+  row.scrollIntoView({block:'nearest'})
+}
+function renderCalendar(){
+  const first=new Date(shownMonth+'-01T12:00')
+  const length=new Date(first.getFullYear(),first.getMonth()+1,0).getDate()
+  $('monthTitle').textContent=first.toLocaleDateString('en-AU',{month:'long',year:'numeric'})
+  $('next').disabled=shownMonth>=active.slice(0,7)
+  let wins=0
+  let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<small>'+w+'</small>').join('')
+  cells+='<span></span>'.repeat((first.getDay()+6)%7)
+  for(let n=1;n<=length;n++){
+    const key=shownMonth+'-'+String(n).padStart(2,'0')
+    const entry=key<=active?db.days[key]:null
+    const score=entry?sum(entry.logs):0
+    const won=entry&&score>=entry.goal
+    if(won)wins++
+    const label=fmt(key)+(entry?', '+score+' of '+entry.goal+' points'+(won?', goal reached':''):', no record')
+    cells+='<button class="'+(won?'won ':'')+(key===active?'current':'')+'" aria-label="'+label+'" '+
+      (key===active?'aria-current="date" ':'')+(entry?'data-date="'+key+'"':'disabled')+'>'+n+
+      (won?'<span aria-hidden="true">✓</span>':'')+'</button>'
+  }
+  $('calendar').innerHTML=cells
+  $('wins').textContent='✓ Goal reached on '+wins+(wins===1?' day':' days')
+  $('past').innerHTML=Object.keys(db.days).filter(k=>k.startsWith(shownMonth+'-')&&k<=active).sort().reverse().map(k=>{let {logs,goal}=db.days[k];return '<details class="row" id="record-'+k+'"><summary>'+fmt(k)+' · <b>'+sum(logs)+' / '+goal+' pts</b></summary>'+(logs.map(l=>'<p>'+escapeText(l.name)+' '+escapeText(l.unit)+' · +'+l.points+' pts</p>').join('')||'<p>No tasks logged.</p>')+pastChecks(db.days[k])+'</details>'}).join('') || '<p class="empty">No days recorded this month.</p>'
+}
 function render(){
+if(shownMonth===active.slice(0,7))shownMonth=day().slice(0,7)
 active=day()
 let d=db.days[active]??={goal:db.goal,logs:[]},score=sum(d.logs)
 checklist(d)
 $('date').textContent=fmt(active).replace(/,? \d{4}$/,'')
 $('heading').textContent=historyOpen?'History':'Today'
-$('daily').hidden=historyOpen;$('past').hidden=!historyOpen
+$('daily').hidden=historyOpen;$('historyView').hidden=!historyOpen
 $('today').classList.toggle('on',!historyOpen);$('historyTab').classList.toggle('on',historyOpen)
 $('score').textContent=score;$('goal').textContent=' / '+d.goal+' pts'
 $('fill').style.width=Math.min(100,score/d.goal*100)+'%'
@@ -162,7 +226,7 @@ $('tasks').innerHTML=db.tasks.map((t,i)=>{
 let n=d.logs.filter(l=>l.id===t.id).length,name=escapeText(t.name)
 return '<div class="row">'+icon(t.name)+'<button class="name" data-edit="'+i+'">'+name+'<small>'+escapeText(t.unit)+(n?(t.unit?' · ':'')+n+'× today':'')+'</small></button><span class="points">+'+t.points+' pts</span><button class="more" aria-label="Edit task" data-edit="'+i+'">⋯</button>'+(n?'<button class="minus" aria-label="Undo last completion" data-minus="'+i+'">−</button>':'')+'<button class="add" aria-label="Log completion" data-plus="'+i+'">+</button></div>'
 }).join('')||'<p class="empty">Add a task to start earning points.</p>'
-$('past').innerHTML=Object.keys(db.days).sort().reverse().map(k=>{let {logs,goal}=db.days[k];return '<details class="row"><summary>'+fmt(k)+' · <b>'+sum(logs)+' / '+goal+' pts</b></summary>'+(logs.map(l=>'<p>'+escapeText(l.name)+' '+escapeText(l.unit)+' · +'+l.points+' pts</p>').join('')||'<p>No tasks logged.</p>')+pastChecks(db.days[k])+'</details>'}).join('')
+if(historyOpen)renderCalendar()
 persist()
 }
 $('tasks').onclick=e=>{
@@ -190,7 +254,7 @@ $('modal').showModal()
 }
 $('cancel').onclick=()=>$('modal').close()
 $('editGoal').onclick=()=>openForm(null,true);$('create').onclick=()=>openForm()
-$('historyTab').onclick=()=>{historyOpen=true;render()};$('today').onclick=()=>{historyOpen=false;render()}
+$('historyTab').onclick=()=>{historyOpen=true;shownMonth=day().slice(0,7);render()};$('today').onclick=()=>{historyOpen=false;render()}
 function rollover(){if(day()!==active)render()}
 setInterval(rollover,10000);document.addEventListener('visibilitychange',rollover)
 
