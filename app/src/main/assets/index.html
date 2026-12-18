@@ -67,7 +67,7 @@ details p,.help p{margin-top:12px;overflow-wrap:anywhere}
 .routine summary{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 3px;min-height:53px;font-weight:680;list-style:none}
 .routine summary::-webkit-details-marker{display:none}
 .routine summary:after{content:"";width:7px;height:7px;border:solid #586984;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 2px}
-.routine[open] summary:after{transform:rotate(225deg);margin-top:7px}
+.routine[open]>summary:after,.other[open]>summary:after{transform:rotate(225deg);margin-top:7px}
 .routine summary small{margin-left:auto;font-weight:600}
 .routine .icon{height:32px;width:36px}
 #pm .icon{color:var(--muted)}
@@ -116,6 +116,19 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 #finished[hidden]{display:none}
 #projectForm .line{flex-wrap:wrap}
 #projectForm input[type=range]{padding:0;accent-color:var(--teal);min-height:38px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.days label{position:relative;margin:0}
+.days input{position:absolute;opacity:0;inset:0;margin:0;height:100%;cursor:pointer}
+.days span{display:block;text-align:center;line-height:44px;border-radius:12px;background:#eef1ef;font-size:15px}
+.days input:checked+span{background:var(--teal);color:white}
+.days input:checked+span:before{content:"✓ ";font-size:12px}
+.days input:focus-visible+span{outline:2px solid black;outline-offset:2px}
+#fields p,.other{margin:12px 0;line-height:1.45}
+.other{padding:0 16px}
+.other button{display:block;text-align:left;overflow-wrap:anywhere;width:100%;color:var(--teal)}
+#expired summary{padding:14px 0;font-weight:600}
+#projectForm input{min-width:0}
+#form>.line{flex-wrap:wrap}
 </style></head><body>
 <header><div class="bar"><div class="brand">
 <svg width="46" height="34" aria-hidden="true" viewBox="0 0 208 142"><path fill="#006345" d="M4 107C4 50 48 5 104 5C160 5 204 50 204 107Q202 132 104 132Q6 132 4 107Z"/><path fill="#ffffff" d="M0 108Q20 77 56 70Q66 53 77 50L59 15L65 12L84 48Q104 45 124 48L143 12L149 15L131 50Q144 55 152 70Q186 76 208 108L205 116Q182 83 147 76Q136 55 123 55Q104 52 85 55Q71 56 61 76Q24 84 3 116Z"/><path fill="#101411" d="M29 126Q55 70 104 70Q153 70 179 126Q104 140 29 126Z"/><path fill="#ffffff" d="M64 131C60 60 148 60 144 131Z"/><path fill="#101411" d="M81 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M118 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M95 112Q94 108 98 110Q104 117 110 110Q114 108 113 112Q104 124 95 112Z"/><path fill="#ffffff" d="M38 138C34 105 77 105 76 138Z M132 138C130 105 173 105 170 138Z"/><path fill="#006345" d="M41 132C41 110 73 110 73 132Q72 141 63 135Q57 142 51 135Q41 141 41 132Z M135 132C135 110 167 110 167 132Q166 141 157 135Q151 142 145 135Q135 141 135 132Z"/></svg>EMerja</div><button id="settings" aria-label="Settings"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"/></svg></button></div></header>
@@ -126,7 +139,7 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 <div class="routines" id="routines"><details class="routine" id="am"></details><details class="routine" id="pm"></details></div>
 <div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div>
 <div class="line section"><h2>Projects</h2><button id="addProject">＋ Add project</button></div>
-<div id="projectList"><div id="ongoing"></div><details id="finished" hidden><summary id="finishedCount"></summary><div id="completeList"></div></details></div></section><section id="historyView" hidden>
+<div id="projectList"><div id="ongoing"></div><details id="expired" hidden><summary id="expiredCount"></summary><div id="expiredList"></div></details><details id="finished" hidden><summary id="finishedCount"></summary><div id="completeList"></div></details></div></section><section id="historyView" hidden>
 <div class="calendar">
 <div class="line"><button id="prev" aria-label="Previous month">‹</button><h2 id="monthTitle" aria-live="polite"></h2><button id="next" aria-label="Next month">›</button></div>
 <div id="calendar" class="grid"></div>
@@ -136,12 +149,12 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 <dialog id="options" class="help"><div class="line"><h2>Settings</h2><button id="closeOptions" aria-label="Close settings">✕</button></div>
 <button id="goalShortcut" class="newcheck">Edit daily goal</button>
 <button id="helpButton" class="newcheck">Help &amp; instructions</button>
-<p><small>EMerja 0.4.0<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
+<p><small>EMerja 0.5.0<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
 <dialog class="help" id="guide"><div class="line"><h2>Using EMerja</h2><button id="endHelp" aria-label="Close help">✕</button></div>
 <details open><summary>Set your daily goal</summary><p>Tap the pencil beside Daily score. Choose how many points make a successful day for you. Changes apply today and going forward.</p></details>
 <details><summary>Log a daily task</summary><p>Choose Add task, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a task name to edit or remove it.</p></details>
-<details><summary>Track a project over several days</summary><p>Choose Add project and set the points for the whole project. Tap Update and enter how much is complete in total.</p><p>For a 200-point project, reaching 25% earns 50 points. Getting to 40% tomorrow earns 30 more. Fractions carry forward until you earn a whole point.</p><p>To correct today’s entry, update it again. You can go back as far as yesterday’s progress. Tap the project name to rename or remove it. Its value locks once work is logged. Completed projects appear below the active list.</p></details>
-<details><summary>Use the checklists</summary><p>Open Start of day or End of day. Tick items as you go and use ⋯ to edit them. They reset at local midnight and don’t affect your score.</p></details>
+<details><summary>Score a project</summary><p>Use either points field or both. With 10,000 progress points and 500 completion points, reaching 50% earns 5,000. Finishing later earns the remaining 5,000 plus 500. Enter zero progress points to earn only at completion.</p><p>Tap Update to enter the total percentage complete. Fractions carry forward. You can correct today’s entry down to your starting percentage. Find today’s finished projects under Completed. Progress points lock once you start. Completion points lock at 100%.</p><p>Tap a project name to edit it. You can log progress through the expiry date. After that, extend or clear the date under Expired to resume. Earned points stay in History.</p></details>
+<details><summary>Schedule a checklist item</summary><p>Open Start of day or End of day and tap Add item or ⋯. Choose one or more days. Leave the limit blank to keep repeating, or enter the number of scheduled dates, including today if selected. Skipped dates count too.</p><p>Changing days or the limit starts a new count today. Look under Other schedules to edit items that aren’t due or restart an ended schedule. Checklists reset at local midnight and don’t affect points.</p></details>
 <details><summary>Read your calendar</summary><p>In History, a green tick means you met that day’s points goal. Tap a recorded date for details. Removing a task or project keeps its logged points. Your score starts fresh each day. Projects carry on.</p></details></dialog>
 <dialog id="projectDialog"><form id="projectForm">
 <div class="line"><h2 id="projectTitle"></h2><button type="button" id="projectClose" aria-label="Close">✕</button></div>
@@ -187,15 +200,42 @@ return '<span class="icon" aria-hidden="true"><svg width="26" height="26" viewBo
 const sum=logs=>logs.reduce((a,t)=>a+t.points,0)
 const periods={am:'Start of day',pm:'End of day'}
 const symbols={am:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',pm:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'}
+const weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+const allDays=weekdays.map((_,i)=>i)
+const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+// Compare calendar dates at UTC midnight so daylight saving cannot shift the count.
+function schedule(x,key){
+  const elapsed=(Date.parse(key)-Date.parse(x.start))/86400000
+  const today=(new Date(key).getUTCDay()+6)%7
+  let before=Math.floor(elapsed/7)*x.days.length
+  for(let n=1;n<=elapsed%7;n++)if(x.days.includes((today+7-n)%7))before++
+  const ended=x.limit!=null&&before>=x.limit
+  const due=elapsed>=0&&!ended&&x.days.includes(today)
+  const pattern=x.days.length===7?'Daily':x.days.map(i=>weekdays[i]).join(', ')
+  return {due,ended,label:ended?'Ended · '+pattern:pattern+(x.limit?' · '+(due?(before+1)+' of '+x.limit:(x.limit-before)+' left'):'')}
+}
 function checklist(d){
   db.lists??={am:['Keys in pocket','Laptop in bag','Lights off'],pm:['Shirt ironed','Laptop on charge','Keys by the door']}
   d.checks??={}
   for(const p of Object.keys(periods)){
-    const items=d.checks[p]??=db.lists[p].map(name=>({name,done:false}))
+    const previous=d.checks[p]??[],items=[],other=[],indices=[]
+    db.lists[p].forEach((x,i)=>{
+      if(typeof x==='string'){
+        x=db.lists[p][i]={id:newId(),name:x,days:allDays,start:active,limit:null}
+        if(previous[i])previous[i].id=x.id
+      }
+      const status=schedule(x,active)
+      if(status.due){
+        indices.push(i)
+        items.push({id:x.id,name:x.name,done:previous.find(y=>y.id===x.id)?.done??false})
+      }else other.push('<button data-change="'+i+'">'+escapeText(x.name)+'<br><small>'+status.label+'</small></button>')
+    })
+    d.checks[p]=items
     const count=items.filter(x=>x.done).length, complete=count>0&&count===items.length
     $(p).innerHTML='<summary><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="'+symbols[p]+'"/></svg></span>'+periods[p]+'<small aria-live="polite" class="'+(complete?'done':'')+'">'+((complete?'✓ ':'')+count+' of '+items.length)+'</small></summary>'+
-      items.map((x,i)=>'<div class="checkline"><label><input type="checkbox" data-item="'+i+'" '+(x.done?'checked':'')+'><span>'+escapeText(x.name)+'</span></label><button class="more" data-change="'+i+'" aria-label="Edit item '+(i+1)+'">⋯</button></div>').join('')+
-      '<button class="newcheck" data-change="-1">+ Add item</button>'
+      items.map((x,i)=>'<div class="checkline"><label><input type="checkbox" data-item="'+i+'" '+(x.done?'checked':'')+'><span>'+escapeText(x.name)+'</span></label><button class="more" data-change="'+indices[i]+'" aria-label="Edit item '+(i+1)+'">⋯</button></div>').join('')+
+      '<button class="newcheck" data-change="-1">+ Add item</button>'+
+      (other.length?'<details class="other"><summary>Other schedules ('+other.length+')</summary>'+other.join('')+'</details>':'')
   }
 }
 function pastChecks(d){
@@ -217,35 +257,51 @@ $('routines').onchange=e=>{
 }
 $('routines').onclick=e=>{
   const b=e.target.closest('button')
-  if(b)editCheck(b.closest('details').id,+b.dataset.change)
+  if(b)editCheck(b.closest('.routine').id,+b.dataset.change)
 }
 function editCheck(p,i){
   rollover()
-  const editing=i>=0
+  const item=db.lists[p][i],editing=!!item
+  const ended=editing&&schedule(item,active).ended
   $('title').textContent=periods[p]
-  $('fields').innerHTML='<label for="checkName">Checklist item</label><input id="checkName" maxlength="100" required><p><small>Changes apply today and on future days. Checklists are separate from your score.</small></p>'
-  $('checkName').value=editing?db.lists[p][i]:''
+  $('fields').innerHTML='<label for="checkName">Checklist item</label><input id="checkName" maxlength="100" required>'+
+    '<p><b>Repeat on</b></p><div class="days" role="group" aria-label="Repeat on">'+
+    weekdays.map((w,n)=>'<label><input type="checkbox" id="wd'+n+'"><span>'+w+'</span></label>').join('')+'</div>'+
+    '<div class="line"><button type="button" id="every">Every day</button><button type="button" id="work">Mon–Fri</button><button type="button" id="clearDays">Clear</button></div>'+
+    '<label for="limit">End after (occurrences)</label><input id="limit" type="number" inputmode="numeric" min="1" max="99999" placeholder="No limit">'+
+    '<p><small>'+(editing?schedule(item,active).label+'. ':'')+(ended?'Saving restarts this schedule today. ':editing?'Changing days or the limit restarts the count today. ':'Counts from today. ')+'Skipped dates count too.</small></p><p id="dayError" role="alert"></p>'
+  $('checkName').value=item?.name??''
+  $('limit').value=item?.limit??''
+  function choose(days){allDays.forEach(n=>$('wd'+n).checked=days.includes(n))}
+  choose(item?.days??allDays)
+  $('every').onclick=()=>choose(allDays)
+  $('work').onclick=()=>choose(allDays.slice(0,5))
+  $('clearDays').onclick=()=>choose([])
   $('checkName').oninput=()=>$('checkName').setCustomValidity('')
   $('save').textContent=editing?'Save changes':'Add item'
   $('remove').style.display=editing?'flex':'none'
   $('remove').hidden=!editing
   $('remove').textContent='Delete item'
-  function apply(name){
-    rollover()
-    const list=db.days[active].checks[p]
-    if(name===null)list.splice(i,1)
-    else if(!editing)list.push({name,done:false})
-    else if(name!==list[i].name)list[i]={name,done:false}
-    db.lists[p]=list.map(x=>x.name)
-    $('modal').close()
-    render()
+  $('remove').onclick=()=>{
+    if(confirm('Delete this item from today and future days?')){
+      db.lists[p].splice(i,1)
+      $('modal').close();render()
+    }
   }
-  $('remove').onclick=()=>{if(confirm('Delete this item from today and future days?'))apply(null)}
   $('form').onsubmit=e=>{
     e.preventDefault()
+    rollover()
     const input=$('checkName'),name=input.value.trim()
     if(!name){input.setCustomValidity('Enter an item.');input.reportValidity();return}
-    apply(name)
+    const days=allDays.filter(n=>$('wd'+n).checked)
+    if(!days.length){$('dayError').textContent='Choose at least one day.';return}
+    const limit=$('limit').value===''?null:Number($('limit').value)
+    if(limit!==null&&(!Number.isInteger(limit)||limit<1||limit>99999))return
+    const restart=!editing||ended||item.days.join()!==days.join()||item.limit!==limit
+    const data={name,days,limit,start:restart?active:item.start}
+    if(editing)Object.assign(item,data)
+    else db.lists[p].push({id:newId(),...data})
+    $('modal').close();render()
   }
   $('modal').showModal()
   $('checkName').focus()
@@ -294,29 +350,38 @@ function renderCalendar(){
 }
 // Store one snapshot per project per day. Cumulative whole points prevent
 // rounding drift even when the project's value is not divisible by 100.
-const earned=(p,percent)=>Math.floor(p.total*percent/100)
+const earned=(p,percent)=>Math.floor(p.total*percent/100)+(percent===100?(p.bonus??0):0)
+const expired=p=>!!p.expiry&&active>p.expiry
+const reward=p=>[p.total?p.total+' progress pts':'',p.bonus?p.bonus+' pts at 100%':''].filter(Boolean).join(' + ')
+const shortDate=key=>new Date(key+'T12:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})
 const projectLog=(d,p)=>d.logs.find(l=>l.projectId===p.id)
 function renderProjects(d){
-  const activeRows=[],doneRows=[]
+  const activeRows=[],doneRows=[],lateRows=[]
   db.projects.forEach((p,i)=>{
     const log=projectLog(d,p)
     const done=p.percent===100
+    const late=!done&&expired(p)
     const text=done?'✓ Complete':p.percent+'%'
     const row='<div class="project"><div class="line"><button class="name" data-config="'+i+'">'+escapeText(p.name)+'</button>'+
-      (done&&!log?'':'<button class="projectAction" data-report="'+i+'">'+(done?'Correct':'Update')+'</button>')+
-      '</div><div class="track"><div class="fill" style="width:'+p.percent+'%"></div></div><small>'+text+' · '+earned(p,p.percent)+' of '+p.total+' pts'+(log?' · +'+log.points+' today':'')+'</small></div>'
-    ;(done?doneRows:activeRows).push(row)
+      (expired(p)||done&&!log?'':'<button class="projectAction" data-report="'+i+'">'+(done?'Correct':'Update')+'</button>')+
+      '</div><div class="track"><div class="fill" style="width:'+p.percent+'%"></div></div><small>'+text+' · '+earned(p,p.percent)+' of '+earned(p,100)+' pts'+(log?' · +'+log.points+' today':'')+'</small>'+
+      (done?'':'<small>'+reward(p)+(p.expiry?(late?' · Expired ':' · Expires ')+shortDate(p.expiry):'')+'</small>')+'</div>'
+    ;(done?doneRows:late?lateRows:activeRows).push(row)
   })
-  $('ongoing').innerHTML=activeRows.join('')||(doneRows.length?'':'<small>Working towards something bigger? Set a total and log your progress as a percentage.</small>')
+  $('ongoing').innerHTML=activeRows.join('')||(doneRows.length||lateRows.length?'':'<small>Working towards something bigger? Set a total and log your progress as a percentage.</small>')
+  $('expired').hidden=!lateRows.length
+  $('expiredCount').textContent='Expired ('+lateRows.length+')'
+  $('expiredList').innerHTML=lateRows.join('')
   $('finished').hidden=!doneRows.length
   $('finishedCount').textContent='Completed ('+doneRows.length+')'
   $('completeList').innerHTML=doneRows.join('')
 }
 function report(p,value){
+  if(day()!==active||expired(p))return false
   const d=db.days[active],old=projectLog(d,p),base=old?.from??p.percent
   if(!Number.isInteger(value)||value<base||value>100)return false
   if(value===p.percent)return true
-  const log={projectId:p.id,name:old?.name??p.name,unit:base+'% → '+value+'%',from:base,to:value,
+  const log={projectId:p.id,name:old?.name??p.name,unit:base+'% → '+value+'%'+(value===100&&p.bonus?' (includes '+p.bonus+' completion pts)':''),from:base,to:value,
     points:earned(p,value)-earned(p,base),total:p.total}
   if(old)d.logs.splice(d.logs.indexOf(old),1)
   if(value>base)d.logs.push(log)
@@ -325,6 +390,7 @@ function report(p,value){
 }
 function projectForm(p,progress=false){
   rollover()
+  if(progress&&expired(p))progress=false
   const openingDay=active
   const modal=$('projectDialog'),form=$('projectForm')
   const log=p&&projectLog(db.days[active],p)
@@ -334,12 +400,16 @@ function projectForm(p,progress=false){
   $('projectDelete').style.display=p&&!progress?'flex':'none'
   $('preview').textContent=''
   $('projectText').innerHTML=progress?
-    '<p><b>'+escapeText(p.name)+'</b></p><p>Starting point today: '+base+'% · '+p.total+' pts total</p>'+
+    '<p><b>'+escapeText(p.name)+'</b></p><p>Starting point today: '+base+'%</p><p><small>'+reward(p)+'</small></p>'+
     '<label for="pct">Total completed (%)</label><input id="pct" type="number" inputmode="numeric" required min="'+base+'" max="100" step="1">'+
     '<input id="slide" type="range" aria-label="Total percentage complete" min="'+base+'" max="100" step="1">':
     '<label for="pname">Project name</label><input id="pname" required maxlength="80" placeholder="Organise the spare room">'+
-    '<label for="total">Points for the whole project</label><input id="total" type="number" inputmode="numeric" min="1" max="99999" required>'+
-    '<p><small>'+(p?.percent?'The total is fixed to preserve points already earned.':'Report progress each day to earn a share of these points.')+'</small></p>'
+    '<label for="total">Progress points</label><input id="total" type="number" inputmode="numeric" min="0" max="99999" placeholder="0">'+
+    '<small>'+(p?.percent?'Locked since you started.':'Earned in proportion to progress.')+'</small>'+
+    '<label for="bonus">Completion points</label><input id="bonus" type="number" inputmode="numeric" min="0" max="99999" placeholder="0">'+
+    '<small>Earned once at 100%. Use either field or both.</small>'+
+    '<label for="expiry">Expiry date (optional)</label><input id="expiry" type="date" max="9999-12-31">'+
+    '<button type="button" class="newcheck" id="noExpiry">Clear date</button><small>Log progress through this date. Extend or clear it to resume.</small>'
   if(progress){
     const pct=$('pct'),slide=$('slide')
     const preview=()=>{
@@ -361,6 +431,15 @@ function projectForm(p,progress=false){
     $('pname').oninput=()=>$('pname').setCustomValidity('')
     $('total').value=p?.total??100
     $('total').disabled=!!p?.percent
+    $('bonus').value=p?.bonus??''
+    $('bonus').disabled=p?.percent===100
+    $('expiry').value=p?.expiry??''
+    $('noExpiry').onclick=()=>{$('expiry').value=''}
+    $('total').oninput=$('bonus').oninput=()=>{
+      const amount=Number($('total').value)+Number($('bonus').value)
+      $('preview').textContent=amount>0?'Total available: '+amount+' pts.':'Enter points in at least one field.'
+    }
+    $('total').oninput()
   }
   $('projectDelete').onclick=()=>{
     if(confirm('Remove this project? Its recorded points and history will stay.')){
@@ -378,9 +457,20 @@ function projectForm(p,progress=false){
     }else{
       const name=$('pname').value.trim(),total=Number($('total').value)
       if(!name){$('pname').setCustomValidity('Enter a project name.');$('pname').reportValidity();return}
-      if(!Number.isInteger(total)||total<1||total>99999)return
-      if(p){p.name=name;if(!p.percent)p.total=total}
-      else db.projects.push({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name,total,percent:0})
+      const bonus=Number($('bonus').value),expiry=$('expiry').value
+      if([total,bonus].some(n=>!Number.isInteger(n)||n<0||n>99999)||total+bonus===0){
+        $('preview').textContent='Enter 1 to 99,999 points in at least one field.'
+        return
+      }
+      if(expiry&&expiry<active&&expiry!==p?.expiry){
+        $('preview').textContent='Choose today or a future date, or clear the expiry date.'
+        return
+      }
+      if(p){
+        Object.assign(p,{name,expiry})
+        if(!p.percent)p.total=total
+        if(p.percent<100)p.bonus=bonus
+      }else db.projects.push({id:newId(),name,total,bonus,expiry,percent:0})
     }
     modal.close();render()
   }

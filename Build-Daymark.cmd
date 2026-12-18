@@ -13,7 +13,7 @@ set "OUT=%CD%\build\work-%RANDOM%-%RANDOM%"
 set "SRC=%CD%\app\src\main"
 mkdir "%OUT%\classes" || goto failed
 "%T%\aapt2.exe" compile --dir "%SRC%\res" -o "%OUT%\res.zip" || goto failed
-"%T%\aapt2.exe" link -o "%OUT%\raw.apk" -I "%API%" --manifest "%CD%\sdk\AndroidManifest.xml" --min-sdk-version 26 --target-sdk-version 36 --version-code 4 --version-name 0.4.0 -A "%SRC%\assets" "%OUT%\res.zip" || goto failed
+"%T%\aapt2.exe" link -o "%OUT%\raw.apk" -I "%API%" --manifest "%CD%\sdk\AndroidManifest.xml" --min-sdk-version 26 --target-sdk-version 36 --version-code 5 --version-name 0.5.0 -A "%SRC%\assets" "%OUT%\res.zip" || goto failed
 "%J%\javac.exe" -encoding UTF-8 --release 17 -classpath "%API%" -d "%OUT%\classes" "%SRC%\java\app\daymark\offline\MainActivity.java" || goto failed
 "%J%\jar.exe" cf "%OUT%\code.jar" -C "%OUT%\classes" . || goto failed
 "%J%\java.exe" -cp "%T%\lib\d8.jar" com.android.tools.r8.D8 --min-api 26 --lib "%API%" --output "%OUT%" "%OUT%\code.jar" || goto failed

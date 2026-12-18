@@ -1,14 +1,20 @@
 # EMerja for Android
 
-Version 0.4.0 adds multi-day projects, the peeking turtle and Settings → Help & instructions. Your Daymark or ShelbyTrack history carries over during an in-place update signed with the same key.
+Version 0.5.0 adds weekday schedules, occurrence limits, completion points and project expiry. Install over the existing app with the same signing key to retain local history.
 
 ## Projects
 
-Under Today → Projects, set a total value and enter the percentage complete to date. On a 200-point project, 25% earns 50 points. Moving from 25% to 40% on another day earns 30 more. The daily entry is the difference between the whole points earned so far and the whole points already earned before today. This carries fractional progress forward. Today’s report replaces earlier reports for today and cannot go below the opening percentage. A project’s value is fixed while it has credited progress. Tap its name to edit or remove it. Removing a project preserves its recorded history.
+Use progress points, completion points or both. To earn points only at 100%, clear the progress field. A 10,000-point project with 500 completion points awards 5,000 at 50% and another 5,500 on finishing. Each day earns the difference between cumulative whole points at the start of the day and the latest entry. Corrections replace the current day’s entry. Progress points lock after starting and completion points lock at 100%. Existing project totals remain progress points.
+
+The optional expiry date is the last local day for progress. Under Expired, tap a project name to extend or clear the date and resume. Expiry or deletion preserves past scores.
+
+## Checklist schedules
+
+Select weekdays separately for each morning or evening item. An optional limit counts scheduled dates from today, including skipped dates. Changing weekdays or the limit starts a new count. Open Other schedules to manage items that are off today or restart an ended item. Existing items repeat daily without a limit. Changes leave previous days intact.
 
 Set a points goal and log activities throughout the day. Morning and evening checklists reset at local midnight without affecting points. History keeps the points and checks from previous days that you opened the app.
 
-## Update from Daymark or ShelbyTrack on the original Windows PC
+## Update from Daymark, ShelbyTrack or EMerja on the original Windows PC
 
 Extract the ZIP and double-click **Update-Daymark.cmd**. This uses the existing test key in C:\workspace\DaymarkTestSigning and stops if the key is missing. Press a key at the success prompt to reveal build\EMerja.apk. Copy the APK to your phone and choose Update. If Android refuses the update, keep the existing app installed. Removing it deletes the local records.
 
@@ -27,4 +33,4 @@ For developers with SDK 36, Gradle 8.13 and JDK 17 installed, run `gradle :app:a
 
 The Android app packages the interface locally, requests no permissions and blocks WebView network access. The base URL is an inert origin for an in-memory HTML document. The app stores a JSON snapshot in app-private SQLite and disables automatic backup. An in-place Android update reuses the Daymark database. Browser data stays separate. Clearing storage or uninstalling removes records. Manual export and restore are pending. No analytics, ads, login, remote server or GitHub Actions.
 
-This is development source. Versions 0.1.0 and 0.2.0 were built on Windows. Version 0.4.0 still needs an Android build and device testing. The original package ID, database name, scripts and key paths are retained for updates. Device testing and production signing remain outstanding. Keep signing credentials and personal records outside this repository.
+This is development source. Versions 0.1.0 and 0.2.0 were built on Windows. Version 0.5.0 still needs an Android build and device testing. The original package ID, database name, scripts and key paths are retained for updates. Device testing and production signing remain outstanding. Keep signing credentials and personal records outside this repository.

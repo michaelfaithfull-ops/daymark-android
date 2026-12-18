@@ -122,3 +122,68 @@ for(const total of [1,7,99,115,99999]){
 }
 run("$('settings').onclick();$('helpButton').onclick();$('endHelp').onclick()")
 console.log('Passed project lifecycle, same-day adjustments, bounds, rounding, history and help controls.')
+
+// Upgrade on a Monday. Duplicate labels must stay independent.
+date='2026-12-21T09:00:00'
+saved=JSON.stringify({goal:100,tasks:[],lists:{am:['Bag','Bag'],pm:[]},
+ projects:[{id:'old',name:'Old project',percent:50,total:200}],
+ days:{'2026-12-21':{goal:100,logs:[],checks:{am:[{name:'Bag',done:false},{name:'Bag',done:true}],pm:[]}}}})
+run=launch()
+assert.equal(run('earned(db.projects[0],100)'),200)
+const submit="; $('form').onsubmit({preventDefault(){}})"
+run("editCheck('am',0);$('clearDays').onclick()"+submit)
+assert.match(run("$('dayError').textContent"),/at least one/)
+run("$('wd1').checked=$('wd3').checked=true;$('limit').value=3"+submit)
+assert.equal(run('db.days[active].checks.am.length'),1)
+assert.equal(run('db.days[active].checks.am[0].done'),true)
+assert.match(run("$('am').innerHTML"),/data-change="1"/)
+run("editCheck('pm',-1);$('checkName').value='Bed';$('work').onclick();$('limit').value=1"+submit)
+assert.equal(run('db.days[active].checks.pm.length'),1)
+date='2026-12-22T10:00:00'
+run=launch()
+assert.equal(run('db.days[active].checks.pm.length'),0)
+assert.equal(run('db.days[active].checks.am.length'),2)
+run("changeCheck('am',0,true);editCheck('am',0);$('checkName').value='New name'"+submit)
+assert.equal(run('db.days[active].checks.am[0].done'),true)
+const snapshot=JSON.parse(saved).days['2026-12-22']
+date='2026-12-29T10:00:00'
+run('rollover()')
+assert.equal(run('schedule(db.lists.am[0],active).label'),'Tue, Thu · 3 of 3')
+assert.equal(run('db.days[active].checks.am[0].done'),false)
+date='2026-12-31T10:00:00'
+run('rollover()')
+assert.match(run("$('am').innerHTML"),/Ended/)
+assert.equal(run('db.days[active].checks.am.length'),1)
+run("editCheck('am',0)"+submit)
+assert.equal(run('db.days[active].checks.am.length'),2)
+run("editCheck('am',0);$('remove').onclick()")
+assert.deepEqual(JSON.parse(saved).days['2026-12-22'],snapshot)
+console.log('Passed checklist migration, weekdays, skipped dates, limits, restart and prior snapshots.')
+
+saved=''
+run=launch()
+const saveProject=";$('projectForm').onsubmit({preventDefault(){}})"
+run("projectForm();$('pname').value='Book';$('total').value=0;$('bonus').value=0"+saveProject)
+assert.equal(run('db.projects.length'),0)
+run("$('total').value=10000;$('bonus').value=500;$('expiry').value='2026-12-31'"+saveProject)
+run("report(db.projects[0],50);render();projectForm(db.projects[0],true)")
+assert.equal(run("$('score').textContent"),5000)
+date='2027-01-01T00:00:01'
+run("$('pct').valueAsNumber=100"+saveProject)
+assert.equal(run('report(db.projects[0],100)'),false)
+assert.equal(run("$('expired').hidden"),false)
+assert.equal(run("$('score').textContent"),0)
+run("projectForm(db.projects[0]);$('noExpiry').onclick()"+saveProject)
+for(const [n,points] of [[100,5500],[100,5500],[99,4900],[100,5500]]){
+  run('report(db.projects[0],'+n+');render()')
+  assert.equal(run("$('score').textContent"),points)
+}
+run=launch()
+assert.equal(run("sum(db.days['2026-12-31'].logs)"),5000)
+run("projectForm();$('pname').value='Finish';$('total').value='';$('bonus').value=800"+saveProject)
+run("report(db.projects[1],99);render()")
+assert.equal(run("$('score').textContent"),5500)
+date='2027-01-02T09:00:00'
+run("rollover();report(db.projects[1],100);report(db.projects[0],100);render()")
+assert.equal(run("$('score').textContent"),800)
+console.log('Passed completion-only and combined rewards, corrections, expiry at midnight and resumption.')
