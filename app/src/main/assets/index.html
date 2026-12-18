@@ -60,7 +60,7 @@ summary{cursor:pointer}
 details p,.help p{margin-top:12px;overflow-wrap:anywhere}
 .help{line-height:1.5}
 .empty{color:var(--muted);margin-top:22px}
-@media(max-width:420px){.row{gap:5px}.row .icon{width:32px}.name{font-size:15px}.points{font-size:14px}.repeated .icon{display:none}.goal{font-size:14px}}
+@media(max-width:420px){.row{gap:5px}.row .icon{width:32px}.name{font-size:15px}.points{font-size:14px}.goal{font-size:14px}}
 @media(max-width:355px){.art{width:43%}.hero{padding:9px 9px 15px 12px}.meter p,time{font-size:13px}.add,.minus{width:36px;height:36px;min-height:36px}}
 @media(max-height:440px){footer{position:static}main{padding-bottom:20px}}
 .routines{border-top:1px solid var(--line)}
@@ -130,6 +130,18 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 #expired summary{padding:14px 0;font-weight:600}
 #projectForm input{min-width:0}
 #form>.line{flex-wrap:wrap}
+#iconPanel{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:0 9px}
+#iconSummary,#iconPreview{display:flex;align-items:center;gap:6px;min-height:48px;color:var(--teal);font-weight:600}
+#iconSummary{justify-content:space-between;cursor:pointer;list-style:none}
+#iconSummary::-webkit-details-marker{display:none}
+#iconSummary:after{content:'⌄';font-size:20px;padding:0 5px}
+#iconPanel[open] #iconSummary:after{transform:rotate(180deg)}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 2px 10px}
+#choices button{min-height:48px;padding:0;background:#f3f8f5;color:var(--teal);position:relative}
+#choices [data-choice=auto]{grid-column:1/-1}
+#choices [aria-pressed=true]{background:var(--teal);color:white}
+#choices [aria-pressed=true]:after{content:'✓';position:absolute;top:2px;right:4px;font-size:12px}
+#choices .icon{color:inherit}
 </style></head><body>
 <header><div class="bar"><div class="brand">
 <svg width="46" height="34" aria-hidden="true" viewBox="0 0 208 142"><path fill="#006345" d="M4 107C4 50 48 5 104 5C160 5 204 50 204 107Q202 132 104 132Q6 132 4 107Z"/><path fill="#ffffff" d="M0 108Q20 77 56 70Q66 53 77 50L59 15L65 12L84 48Q104 45 124 48L143 12L149 15L131 50Q144 55 152 70Q186 76 208 108L205 116Q182 83 147 76Q136 55 123 55Q104 52 85 55Q71 56 61 76Q24 84 3 116Z"/><path fill="#101411" d="M29 126Q55 70 104 70Q153 70 179 126Q104 140 29 126Z"/><path fill="#ffffff" d="M64 131C60 60 148 60 144 131Z"/><path fill="#101411" d="M81 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M118 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M95 112Q94 108 98 110Q104 117 110 110Q114 108 113 112Q104 124 95 112Z"/><path fill="#ffffff" d="M38 138C34 105 77 105 76 138Z M132 138C130 105 173 105 170 138Z"/><path fill="#006345" d="M41 132C41 110 73 110 73 132Q72 141 63 135Q57 142 51 135Q41 141 41 132Z M135 132C135 110 167 110 167 132Q166 141 157 135Q151 142 145 135Q135 141 135 132Z"/></svg>EMerja</div><button id="settings" aria-label="Settings"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"/></svg></button></div></header>
@@ -153,10 +165,10 @@ nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;back
 <dialog id="options" class="help"><div class="line"><h2>Settings</h2><button id="closeOptions" aria-label="Close settings">✕</button></div>
 <button id="goalShortcut" class="newcheck">Edit daily goal</button>
 <button id="helpButton" class="newcheck">Help &amp; instructions</button>
-<p><small>EMerja 0.5.1<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
+<p><small>EMerja 0.6.0<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
 <dialog class="help" id="guide"><div class="line"><h2>Using EMerja</h2><button id="endHelp" aria-label="Close help">✕</button></div>
 <details open><summary>Set your daily goal</summary><p>Tap the pencil beside Daily score. Choose how many points make a successful day for you. Changes apply today and going forward.</p></details>
-<details><summary>Log Daily Wins</summary><p>Under Daily Wins, choose Add win, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a win’s name to edit or remove it.</p></details>
+<details><summary>Log Daily Wins</summary><p>Under Daily Wins, choose Add win, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a win’s name to edit or remove it.</p><p>Tap the icon below the name to choose a picture. Automatic suggests one as you type and uses a tick for unfamiliar names. Choose Automatic again to clear a manual choice.</p></details>
 <details><summary>Score a project</summary><p>Use either points field or both. With 10,000 progress points and 500 completion points, reaching 50% earns 5,000. Finishing later earns the remaining 5,000 plus 500. Enter zero progress points to earn only at completion.</p><p>Tap Update to enter the total percentage complete. Fractions carry forward. You can correct today’s entry down to your starting percentage. Find today’s finished projects under Completed. Progress points lock once you start. Completion points lock at 100%.</p><p>Tap a project name to edit it. You can log progress through the expiry date. After that, extend or clear the date under Expired to resume. Earned points stay in History.</p></details>
 <details><summary>Schedule Daily Essentials</summary><p>Under Daily Essentials, open Start of day or End of day and tap Add item or ⋯. Choose one or more days. Leave the limit blank to keep repeating, or enter the number of scheduled dates, including today if selected. Skipped dates count too.</p><p>Changing days or the limit starts a new count today. Look under Other schedules to edit items that aren’t due or restart an ended schedule. Checklists reset at local midnight and don’t affect points.</p></details>
 <details><summary>Read your calendar</summary><p>In History, a green tick means you met that day’s points goal. Tap a recorded date for details. Removing a daily win or project keeps its logged points. Your score starts fresh each day. Projects carry on.</p></details></dialog>
@@ -192,15 +204,77 @@ function persist(){
  }else $('warn').textContent='Changes could not be saved. Check storage space and tap Today to retry before closing.'
 }
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const paths=[
-'M3 12h18a9 8 0 0 1-18 0Zm5 9h8 M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M12 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0 M16 8h5m-2.5-2.5v5',
-'M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8',
-'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM9 14q0 3 3 3',
-'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
-'M10 3Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-9ZM19 2v6m-3-3h6M19 16v5m-2-2h4',
-'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6']
-function icon(name){let i=[/dish|wash/,/exercise|gym|run|walk/,/water|drink/,/read|book|study/,/tidy|clean/].findIndex(r=>r.test(name.toLowerCase()));if(i<0)i=5
-return '<span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="'+paths[i]+'"/></svg></span>'}
+// Local artwork. The stored key is independent of display order and labels.
+const icons={
+  heart:['Heart',/\b(heart|health|care|meditat\w*|mindful\w*|gratitude)\b/,'M12 21 3.7 12.5C-2 6.2 6 0 12 6.5C18 0 26 6.2 20.3 12.5Z'],
+  water:['Water',/\b(water|drink\w*|hydrat\w*)\b/,'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM9 14q0 3 3 3'],
+  pill:['Medicine',/\b(meds?|medicin\w*|medication\w*|pills?|vitamins?|supplements?)\b/,'M4 13 13 4a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7-7ZM8.5 8.5l7 7'],
+  teeth:['Teeth',/\b(teeth|tooth\w*|floss\w*|dental)\b/,'M4 21 17 8M7 21 19 9M12 13 6 7l4-4 6 6M8 5l3 3M16 9l3-3a2 2 0 0 1 3 3l-4 4'],
+  weights:['Weights',/\b(exercis\w*|gym|workouts?|weights?|strength|lifting|training)\b/,'M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8'],
+  shoe:['Walk or run',/\b(walk\w*|run|runs|running|jog\w*|hik\w*|steps?)\b/,'M3 9 6 5q3 4 7 1l3 6 5 2q1 1 0 5H3ZM3 16h18M12 10l2-1m0 4 2-1'],
+  bike:['Cycling',/\b(bik\w*|cycl\w*|ride|riding)\b/,'M9 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0M23 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0M5 16l4-8 3 8H5m7 0 5-8H9L8 5H6m13 11-3-12h3'],
+  swim:['Swimming',/\b(swim\w*|pool|laps?)\b/,'M2 15q2 2 5 0t5 0 5 0 5 0M2 20q2 2 5 0t5 0 5 0 5 0M6 14l7-5-4-4 4-2M21 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0'],
+  dishes:['Dishes',/\b(dish\w*|plates?|washing up|wash up)\b/,'M3 12h18a9 8 0 0 1-18 0Zm5 9h8 M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M12 4a1 1 0 1 0 2 0 1 1 0-2 0 M16 8h5m-2.5-2.5v5'],
+  broom:['Cleaning',/\b(tid\w*|clean\w*|sweep\w*|vacuum\w*|mop\w*|chores?)\b/,'M21 3 13 11M10 9l6 5-4 7H2q4-3 4-7ZM7 13l7 5M7 21l2-3'],
+  laundry:['Laundry',/\b(laundry|washing|clothes|washers?|ironing)\b/,'M4 3h16v18H4ZM4 8h16M7 5.5h1m3 0h.1M16.5 14.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M8 15q2-2 4 0t4 0'],
+  bed:['Bed',/\b(bed\w*|sleep\w*|nap|rest)\b/,'M3 5v15m18 0v-7q0-3-3-3h-7v6M3 16h18M9 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
+  shower:['Shower',/\b(shower\w*|bath\w*|wash)\b/,'M4 21V7q0-5 5-3l2 2M8 11q0-4 5-5t6 5ZM11 15v1m4-1v1m4-1v1m-6 3v1m4-1v1'],
+  sun:['Sun',/\b(sun\w*|morning|outside|outdoors?)\b/,'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'],
+  moon:['Moon',/\b(night\w*|evening|relax\w*|wind down)\b/,'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'],
+  leaf:['Leaf',/\b(garden\w*|plants?|nature|yoga|stretch\w*)\b/,'M6 18Q-2 7 13 6q5 0 8-3 1 20-15 15ZM3 21l12-11'],
+  book:['Book',/\b(read\w*|books?|novel\w*)\b/,'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14'],
+  study:['Study',/\b(study\w*|learn\w*|course\w*|class\w*|lecture\w*|school)\b/,'M2 9l10-5 10 5-10 5ZM6 11v6q6 4 12 0v-6M22 9v7'],
+  pencil:['Pencil',/\b(writ\w*|journal\w*|draw\w*|notes?|draft\w*)\b/,'M3 21l1-6L16 3q2-2 5 1 2 2 0 4L9 20ZM14 5l5 5M4 15l5 5'],
+  bulb:['Idea',/\b(ideas?|think\w*|brainstorm\w*|invent\w*)\b/,'M9 16q0-2-2-4a6.5 6.5 0 1 1 10 0q-2 2-2 4ZM9 19h6m-5 3h4'],
+  music:['Music',/\b(music|guitar|piano|sing\w*|dance|dancing)\b/,'M9 17V6l11-3v12M9 10l11-3M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
+  audio:['Headphones',/\b(listen\w*|podcasts?|audiobooks?|headphones)\b/,'M3 14v-2a9 9 0 1 1 18 0v2M3 13h5v7H5q-2 0-2-2ZM21 13h-5v7h3q2 0 2-2Z'],
+  game:['Games',/\b(games?|gaming|play\w*)\b/,'M7 6h10q3 0 4 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2.9-2h.1'],
+  camera:['Camera',/\b(photo\w*|camera|film\w*)\b/,'M3 7h5l2-3h4l2 3h5v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
+  wallet:['Wallet',/\b(budget\w*|pay\w*|bills?|money|finance\w*|save|savings?)\b/,'M3 7l14-4v4M3 7h17v13H3ZM21 11h-6v5h6Zm-3 2.5h.1'],
+  calendar:['Calendar',/\b(calendar|plan\w*|schedul\w*|appointments?|admin)\b/,'M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5'],
+  cart:['Shopping',/\b(shop\w*|grocer\w*|buy\w*|errands?)\b/,'M2 4h3l3 12h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0'],
+  mail:['Mail',/\b(e?mails?|inbox|messages?|letters?)\b/,'M2 5h20v14H2ZM2 6l10 8L22 6'],
+  tick:['Tick',/\b(tick|check)\b/,'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6'],
+  star:['Star',/\b(stars?|reward\w*|celebrate)\b/,'M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z'],
+  target:['Target',/\b(targets?|goals?|focus\w*)\b/,'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1'],
+  turtle:['EMerja turtle',/\b(turtles?|emerja)\b/,'M2 15C2 0 22 0 22 15l-5 1M2 15l5 1M8 5l2 4h4l2-4M7 16a5 5 0 1 1 10 0q0 4-5 4t-5-4ZM10 15v.3m4-.3v.3M4 16l-2 3h4m14-3 2 3h-4']
+}
+const iconKeys=Object.keys(icons)
+function iconKey(name,choice){
+  if(iconKeys.includes(choice))return choice
+  const words=name.toLowerCase().replace(/\bwater(ing)? (the )?(garden|plants?)\b/g,'garden')
+  return iconKeys.find(k=>icons[k][1].test(words))??'tick'
+}
+function icon(name,choice){
+  const k=iconKey(name,choice)
+  return '<span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="'+icons[k][2]+'"/></svg></span>'
+}
+function setupIcons(initial){
+  let selected=iconKeys.includes(initial)?initial:'auto'
+  const input=$('taskName'),panel=$('iconPanel')
+  function preview(){
+    const k=iconKey(input.value,selected)
+    $('iconPreview').innerHTML=icon('',k)+(selected==='auto'?'Auto · ':'')+icons[k][0]
+  }
+  function refresh(){
+    preview()
+    $('choices').innerHTML=['auto',...iconKeys].map(k=>{
+      const label=k==='auto'?'Automatic':icons[k][0]
+      return '<button type="button" data-choice="'+k+'" aria-label="'+label+'" aria-pressed="'+(selected===k)+'">'+(k==='auto'?label:icon('',k))+'</button>'
+    }).join('')
+  }
+  input.oninput=preview
+  $('choices').onclick=e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    selected=b.dataset.choice
+    refresh()
+    panel.open=false
+    $('iconSummary').focus()
+  }
+  refresh()
+  return ()=>selected
+}
 const sum=logs=>logs.reduce((a,t)=>a+t.points,0)
 const periods={am:'Start of day',pm:'End of day'}
 const symbols={am:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',pm:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'}
@@ -506,7 +580,7 @@ $('fill').style.width=Math.min(100,score/d.goal*100)+'%'
 $('remaining').textContent=score>=d.goal?'Goal reached!'+(score>d.goal?' '+(score-d.goal)+' points over':''):(d.goal-score)+' points to go'
 $('tasks').innerHTML=db.tasks.map((t,i)=>{
 let n=d.logs.filter(l=>l.id===t.id).length,name=escapeText(t.name)
-return '<div class="row'+(n?' repeated':'')+'">'+icon(t.name)+'<button class="name" data-edit="'+i+'">'+name+'<small>'+escapeText(t.unit)+(n?(t.unit?' · ':'')+n+'× today':'')+'</small></button><span class="points">+'+t.points+' pts</span>'+(n?'<button class="minus" aria-label="Undo last completion" data-minus="'+i+'">−</button>':'')+'<button class="add" aria-label="Log completion" data-plus="'+i+'">+</button></div>'
+return '<div class="row'+(n?' repeated':'')+'">'+icon(t.name,t.icon)+'<button class="name" data-edit="'+i+'">'+name+'<small>'+escapeText(t.unit)+(n?(t.unit?' · ':'')+n+'× today':'')+'</small></button><span class="points">+'+t.points+' pts</span>'+(n?'<button class="minus" aria-label="Undo last completion" data-minus="'+i+'">−</button>':'')+'<button class="add" aria-label="Log completion" data-plus="'+i+'">+</button></div>'
 }).join('')||'<p class="empty">Add a win to start earning points.</p>'
 if(historyOpen)renderCalendar()
 persist()
@@ -523,14 +597,15 @@ function openForm(t,isGoal=false){
 $('remove').textContent='Delete win'
 $('title').textContent=isGoal?'Edit daily goal':t?'Edit win':'Add win'
 $('remove').hidden=!t;$('remove').style.display=t?'flex':'none'
-$('fields').innerHTML=(isGoal?'':'<label for="taskName">Daily win</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
-if(!isGoal){$('taskName').value=t?.name??'';$('unit').value=t?.unit??''}
+$('fields').innerHTML=(isGoal?'':'<label for="taskName">Daily win</label><input id="taskName" maxlength="80" required pattern=".*\\S.*" placeholder="Wash dishes"><details id="iconPanel"><summary id="iconSummary"><span id="iconPreview" aria-live="polite"></span></summary><div id="choices" role="group" aria-label="Daily Win icons"></div></details><label for="unit">Amount or duration (optional)</label><input id="unit" maxlength="50" placeholder="15 minutes">')+'<label for="value">'+(isGoal?'Daily points target':'Points per completion')+'</label><input type="number" inputmode="numeric" min="1" max="99999" required id="value"><p><small>'+(isGoal?'Applies today and to future days.':'Tap + each time you finish. Logged points stay unchanged.')+'</small></p>'
+let getIcon
+if(!isGoal){$('taskName').value=t?.name??'';$('unit').value=t?.unit??'';getIcon=setupIcons(t?.icon)}
 $('value').value=isGoal?db.goal:t?.points??10
 $('save').textContent=isGoal?'Save goal':t?'Save changes':'Add win'
 $('remove').onclick=()=>{if(confirm('Delete this win? Previously earned points will stay in your score.')){db.tasks=db.tasks.filter(x=>x!==t);$('modal').close();render()}}
 $('form').onsubmit=e=>{e.preventDefault();let points=+$('value').value
 if(isGoal){db.goal=points;if(db.days[day()])db.days[day()].goal=points}
-else{let data={name:$('taskName').value.trim(),unit:$('unit').value.trim(),points};if(t)Object.assign(t,data);else db.tasks.push({...data,id:Date.now()})}
+else{let data={name:$('taskName').value.trim(),unit:$('unit').value.trim(),icon:getIcon(),points};if(t)Object.assign(t,data);else db.tasks.push({...data,id:Date.now()})}
 $('modal').close();render()}
 $('modal').showModal()
 }

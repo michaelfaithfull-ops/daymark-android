@@ -187,3 +187,30 @@ date='2027-01-02T09:00:00'
 run("rollover();report(db.projects[1],100);report(db.projects[0],100);render()")
 assert.equal(run("$('score').textContent"),800)
 console.log('Passed completion-only and combined rewards, corrections, expiry at midnight and resumption.')
+
+saved=''
+run=launch()
+assert.equal(run('iconKeys.length'),32)
+assert.equal(run('new Set(iconKeys.map(k=>icons[k][2])).size'),32)
+for(const [name,key] of Object.entries({'Wash dishes':'dishes','Wash clothes':'laundry','Drink water':'water','Water the plants':'leaf','Go for a walk':'shoe','Read a book':'book','Unrelated':'tick','Exercise':'weights','Tidy up':'broom'}))
+  assert.equal(run('iconKey('+JSON.stringify(name)+')'),key)
+run(`function pick(choice){$('choices').onclick({target:{closest:()=>({dataset:{choice}})}})}
+openForm();$('taskName').value='Walk';$('taskName').oninput();$('unit').value='10 min';$('value').value=15`)
+assert.match(run("$('iconPreview').innerHTML"),/Walk or run/)
+assert.equal(run("$('choices').innerHTML.match(/<button/g).length"),33)
+for(const key of run("iconKeys")){
+  run("pick("+JSON.stringify(key)+")")
+  assert.equal(run("$('iconPreview').innerHTML"),run("icon('',"+JSON.stringify(key)+")+icons["+JSON.stringify(key)+"][0]"))
+}
+run("pick('turtle');$('taskName').value='Read';$('taskName').oninput()")
+assert.match(run("$('iconPreview').innerHTML"),/EMerja turtle/)
+run("$('form').onsubmit({preventDefault(){}})")
+run=launch()
+assert.equal(run("db.tasks.at(-1).icon"),'turtle')
+assert.equal(run("db.tasks[0].icon"),undefined)
+run("openForm(db.tasks.at(-1));$('taskName').value='Exercise';$('form').onsubmit({preventDefault(){}})")
+assert.equal(run("db.tasks.at(-1).icon"),'turtle')
+run(`openForm(db.tasks.at(-1));$('choices').onclick({target:{closest:()=>({dataset:{choice:'auto'}})}});$('form').onsubmit({preventDefault(){}})`)
+assert.equal(run("db.tasks.at(-1).icon"),'auto')
+assert.equal(run("iconKey('Exercise','auto')"),'weights')
+console.log('Passed all 32 icon choices, suggestions, manual persistence, rename and automatic reset.')
