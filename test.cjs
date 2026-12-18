@@ -69,3 +69,22 @@ run("$('historyTab').onclick();$('next').onclick()")
 assert.equal(run('shownMonth'),'2026-12')
 assert.equal(run("$('next').disabled"),true)
 console.log('Passed calendar thresholds, missing records, leap year and month navigation.')
+// A pre-rebrand day must retain its goal, logged points and completed checks.
+date='2026-12-19T10:00:00'
+const oldTask={id:92,name:'Swim',points:25,unit:'15 min'}
+const yesterday={goal:25,logs:[oldTask],checks:{am:[{name:'Bag',done:true}],pm:[]}}
+saved=JSON.stringify({goal:70,tasks:[oldTask],lists:{am:['Bag'],pm:[]},days:{'2026-12-18':yesterday}})
+run=launch()
+run("openForm(db.tasks[0]);$('remove').onclick();editCheck('am',0);$('remove').onclick()")
+assert.deepEqual(JSON.parse(saved).days['2026-12-18'],yesterday)
+run=launch()
+run("$('historyTab').onclick()")
+assert.match(run("$('calendar').innerHTML"),/25 of 25 points, goal reached/)
+assert.match(run("$('past').innerHTML"),/✓ Bag/)
+assert.match(run("$('past').innerHTML"),/Swim/)
+run("$('settings').onclick();$('goalShortcut').onclick()")
+assert.equal(run("$('value').value"),70)
+assert.match(manifest,/android:label="ShelbyTrack"/)
+assert.match(manifest,/package="app.daymark.offline"/)
+assert.match(fs.readFileSync(root+'java/app/daymark/offline/MainActivity.java','utf8'),/openOrCreateDatabase\("daymark.db"/)
+console.log('Passed Daymark compatibility, history preservation, settings and identity checks.')

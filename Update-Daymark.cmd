@@ -10,4 +10,4 @@ if not exist "%DAYMARK_TEST_KEY_DIR%\daymark-test.p12" (
 )
 call Build-Daymark.cmd
 if errorlevel 1 exit /b 1
-explorer.exe /select,"%CD%\build\Daymark.apk"
+explorer.exe /select,"%CD%\build\ShelbyTrack.apk"
