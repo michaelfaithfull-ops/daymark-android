@@ -84,7 +84,41 @@ assert.match(run("$('past').innerHTML"),/✓ Bag/)
 assert.match(run("$('past').innerHTML"),/Swim/)
 run("$('settings').onclick();$('goalShortcut').onclick()")
 assert.equal(run("$('value').value"),70)
-assert.match(manifest,/android:label="ShelbyTrack"/)
+assert.match(manifest,/android:label="EMerja"/)
 assert.match(manifest,/package="app.daymark.offline"/)
 assert.match(fs.readFileSync(root+'java/app/daymark/offline/MainActivity.java','utf8'),/openOrCreateDatabase\("daymark.db"/)
 console.log('Passed Daymark compatibility, history preservation, settings and identity checks.')
+saved=''
+date='2026-12-20T12:00:00'
+run=launch()
+run(`$('addProject').onclick();$('pname').value='Write <draft>';$('total').value=200
+$('projectForm').onsubmit({preventDefault(){}})
+projectForm(db.projects[0],true);$('pct').valueAsNumber=25;$('pct').oninput()`)
+assert.match(run("$('preview').textContent"),/50 pts/)
+run("$('projectForm').onsubmit({preventDefault(){}})")
+assert.equal(run("$('score').textContent"),50)
+assert.match(run("$('ongoing').innerHTML"),/Write &lt;draft&gt;/)
+run=launch()
+assert.equal(run('db.projects[0].percent'),25)
+date='2026-12-21T12:00:00'
+run("rollover();projectForm(db.projects[0],true);$('pct').valueAsNumber=40;$('projectForm').onsubmit({preventDefault(){}})")
+assert.equal(run("$('score').textContent"),30)
+for(const [value,total] of [[40,30],[75,100],[35,20],[25,0],[100,150]]){
+  run('report(db.projects[0],'+value+');render()')
+  assert.equal(run("$('score').textContent"),total)
+  assert.equal(run("db.days[active].logs.length"),total?1:0)
+}
+assert.equal(run("$('finished').hidden"),false)
+for(const v of [-10,24,29.5,101,NaN])assert.equal(run('report(db.projects[0],'+v+')'),false)
+run("projectForm(db.projects[0]);$('projectDelete').onclick();$('historyTab').onclick()")
+assert.equal(run("db.projects.length"),0)
+assert.match(run("$('calendar').innerHTML"),/150 of 100 points, goal reached/)
+assert.match(run("$('past').innerHTML"),/25% → 100%/)
+assert.equal(run("sum(db.days['2026-12-20'].logs)"),50)
+for(const total of [1,7,99,115,99999]){
+  let credited=0
+  for(let n=1;n<=100;n++)credited+=run('earned({total:'+total+'},'+n+')-earned({total:'+total+'},'+(n-1)+')')
+  assert.equal(credited,total)
+}
+run("$('settings').onclick();$('helpButton').onclick();$('endHelp').onclick()")
+console.log('Passed project lifecycle, same-day adjustments, bounds, rounding, history and help controls.')

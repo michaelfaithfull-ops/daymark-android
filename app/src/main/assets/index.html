@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>ShelbyTrack · Daily points</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>EMerja · Daily points</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#082c29;--teal:#007460;--mint:#e3f8f0;--muted:#506764;--line:#dce6e3}
+:root{--ink:#101411;--teal:#006345;--mint:#e3f8f0;--muted:#374039;--line:#d4d9d6}
 body{margin:0;background:white;color:var(--ink);font:16px system-ui,sans-serif}
 header{border-bottom:1px solid var(--line)}
 main,.bar,nav{width:min(720px,92%);margin:auto}
@@ -49,7 +49,7 @@ time{text-align:right;font-weight:500}
 .minus{border:1px solid var(--line)}
 .more{color:var(--muted)}
 dialog{border:0;border-radius:22px;width:min(420px,94%);padding:22px;color:inherit}
-dialog::backdrop{background:#082c2966}
+dialog::backdrop{background:#10141166}
 label{display:block;font-weight:600;margin:18px 0 6px}
 input{width:100%;font:inherit;border:1px solid #a3bab5;border-radius:10px;padding:12px}
 form .line:last-child{margin-top:24px}
@@ -93,19 +93,40 @@ details p,.help p{margin-top:12px;overflow-wrap:anywhere}
 .legend b{color:#086249;font-size:14px}
 #past details[open]{border-color:var(--teal)}
 @media(max-width:420px){.calendar{padding:10px}.grid{gap:3px}.grid button{min-height:43px}.grid small{font-size:12px}.calendar h2{font-size:17px}}
-</style>
+.hero{background:white;padding:0;margin:10px 0 6px}
+.art{width:43%;height:auto;margin-right:4%;max-height:155px}
+.score{font-size:clamp(45px,12vw,65px)}
+.track{background:#e8eae9;margin:8px 0}
+#remaining{font-size:15px;margin-bottom:17px}
+.points,.goal,.routine summary small{color:var(--ink)}
+nav .on{position:relative}
+nav .on:after{content:"";position:absolute;bottom:1px;width:46px;height:3px;background:var(--teal);border-radius:3px}
+#addProject,.projectAction{color:var(--teal);padding-right:3px}
+.project{border-bottom:1px solid var(--line);padding:6px 3px 15px}
+.project .name{font-size:17px}
+.project .track{height:7px;margin:5px 0 8px}
+.project small{display:block}
+.projectAction{flex:none;font-size:15px}
+#guide details{padding:13px 0;border-bottom:1px solid var(--line)}
+#guide summary{font-weight:650}
+#projectText{overflow-wrap:anywhere}
+#projectText p{margin-top:10px;line-height:1.45}
+#preview{color:var(--teal);font-weight:650;margin-top:12px}
+#finished summary{padding:14px 0;font-weight:600}
+#finished[hidden]{display:none}
+#projectForm .line{flex-wrap:wrap}
+#projectForm input[type=range]{padding:0;accent-color:var(--teal);min-height:38px}
+</style></head><body>
 <header><div class="bar"><div class="brand">
-<svg width="42" height="30" viewBox="0 0 100 66" aria-hidden="true">
-<path fill="#007460" d="M34 22C51 -2 85 1 90 38Q104 32 94 43L84 48C103 69 80 67 69 49L31 47C44 70 19 63 17 43C-18 28 10 -5 34 22Z"/>
-<path fill="white" d="M41 38Q61 21 89 39Q64 29 41 38Z"/><path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" d="M8 27Q12 33 17 28"/>
-</svg>ShelbyTrack</div><button id="settings" aria-label="Settings"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"/></svg></button></div></header>
+<svg width="46" height="34" aria-hidden="true" viewBox="0 0 208 142"><path fill="#006345" d="M4 107C4 50 48 5 104 5C160 5 204 50 204 107Q202 132 104 132Q6 132 4 107Z"/><path fill="#ffffff" d="M0 108Q20 77 56 70Q66 53 77 50L59 15L65 12L84 48Q104 45 124 48L143 12L149 15L131 50Q144 55 152 70Q186 76 208 108L205 116Q182 83 147 76Q136 55 123 55Q104 52 85 55Q71 56 61 76Q24 84 3 116Z"/><path fill="#101411" d="M29 126Q55 70 104 70Q153 70 179 126Q104 140 29 126Z"/><path fill="#ffffff" d="M64 131C60 60 148 60 144 131Z"/><path fill="#101411" d="M81 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M118 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M95 112Q94 108 98 110Q104 117 110 110Q114 108 113 112Q104 124 95 112Z"/><path fill="#ffffff" d="M38 138C34 105 77 105 76 138Z M132 138C130 105 173 105 170 138Z"/><path fill="#006345" d="M41 132C41 110 73 110 73 132Q72 141 63 135Q57 142 51 135Q41 141 41 132Z M135 132C135 110 167 110 167 132Q166 141 157 135Q151 142 145 135Q135 141 135 132Z"/></svg>EMerja</div><button id="settings" aria-label="Settings"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"/></svg></button></div></header>
 <main><p id="warn"></p><div class="line"><h1 id="heading">Today</h1><time id="date"></time></div>
 <section id="daily"><div class="hero">
-<svg class="art" viewBox="0 0 206 140" aria-hidden="true"><path fill="#34a583" d="M43 69C17 94 22 116 38 120C48 123 39 103 58 81Z M145 89C157 113 193 125 189 110Q184 96 165 85Z"/><path fill="#a0dfbf" d="M53 55Q84 34 183 70Q213 56 201 76C179 101 128 104 90 92L47 76Z"/><path fill="#00765f" d="M53 39C97 -14 181 4 186 76C160 99 96 98 58 69Z"/><path fill="#e3f8f0" d="M80 54Q125 12 176 48Q128 29 80 54Z M99 74Q142 42 185 76Q147 55 99 74Z"/><path fill="#93d7b5" d="M71 76C78 40 51 12 22 21C-6 29 -5 62 18 75Q41 90 77 90Z M74 79C64 111 99 129 122 133Q137 133 116 106Q98 84 74 79Z"/><path fill="#062f2b" d="M8 40C12 29 22 29 23 42C23 45 19 45 19 42C18 36 14 36 12 41Q9 44 8 40Z M36 46C40 34 51 36 52 48C52 51 48 51 48 48C47 42 43 41 40 47Q37 50 36 46Z M18 53C17 50 21 49 22 52Q26 60 34 55C37 53 39 57 36 59Q23 66 18 53Z"/></svg>
-<div class="meter"><div class="line"><b>Daily score</b><button class="edit" id="editGoal" aria-label="Edit daily goal"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 13 14 2 18 6 7 17 2 18Z M11 5 15 9"/></svg></button></div>
-<div aria-live="polite"><span class="score" id="score"></span><span class="goal" id="goal"></span></div><div class="track"><div class="fill" id="fill"></div></div><p id="remaining"></p></div></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 208 142"><path fill="#006345" d="M4 107C4 50 48 5 104 5C160 5 204 50 204 107Q202 132 104 132Q6 132 4 107Z"/><path fill="#ffffff" d="M0 108Q20 77 56 70Q66 53 77 50L59 15L65 12L84 48Q104 45 124 48L143 12L149 15L131 50Q144 55 152 70Q186 76 208 108L205 116Q182 83 147 76Q136 55 123 55Q104 52 85 55Q71 56 61 76Q24 84 3 116Z"/><path fill="#101411" d="M29 126Q55 70 104 70Q153 70 179 126Q104 140 29 126Z"/><path fill="#ffffff" d="M64 131C60 60 148 60 144 131Z"/><path fill="#101411" d="M81 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M118 105a4.4 5 0 1 0 8.8 0a4.4 5 0 1 0 -8.8 0 M95 112Q94 108 98 110Q104 117 110 110Q114 108 113 112Q104 124 95 112Z"/><path fill="#ffffff" d="M38 138C34 105 77 105 76 138Z M132 138C130 105 173 105 170 138Z"/><path fill="#006345" d="M41 132C41 110 73 110 73 132Q72 141 63 135Q57 142 51 135Q41 141 41 132Z M135 132C135 110 167 110 167 132Q166 141 157 135Q151 142 145 135Q135 141 135 132Z"/></svg><div class="meter"><div class="line"><b>Daily score</b><button class="edit" id="editGoal" aria-label="Edit daily goal"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 13 14 2 18 6 7 17 2 18Z M11 5 15 9"/></svg></button></div>
+<div aria-live="polite"><span class="score" id="score"></span><span class="goal" id="goal"></span></div></div></div><div class="track"><div class="fill" id="fill"></div></div><p id="remaining"></p>
 <div class="routines" id="routines"><details class="routine" id="am"></details><details class="routine" id="pm"></details></div>
-<div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div></section><section id="historyView" hidden>
+<div class="line section"><h2>Daily tasks</h2><button class="primary" id="create">＋ Add task</button></div><div id="tasks"></div>
+<div class="line section"><h2>Projects</h2><button id="addProject">＋ Add project</button></div>
+<div id="projectList"><div id="ongoing"></div><details id="finished" hidden><summary id="finishedCount"></summary><div id="completeList"></div></details></div></section><section id="historyView" hidden>
 <div class="calendar">
 <div class="line"><button id="prev" aria-label="Previous month">‹</button><h2 id="monthTitle" aria-live="polite"></h2><button id="next" aria-label="Next month">›</button></div>
 <div id="calendar" class="grid"></div>
@@ -114,9 +135,19 @@ details p,.help p{margin-top:12px;overflow-wrap:anywhere}
 <footer><nav><button id="today" class="on"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Today</button><button id="historyTab"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM7 3v4M17 3v4M3 10h18M8 14h1m4 0h1m-6 3h1m4 0h1"/></svg>History</button></nav></footer>
 <dialog id="options" class="help"><div class="line"><h2>Settings</h2><button id="closeOptions" aria-label="Close settings">✕</button></div>
 <button id="goalShortcut" class="newcheck">Edit daily goal</button>
-<p>Tap a task name to change it. Use + to log a completion and − to undo it.</p>
-<p>Morning and evening checklists reset at midnight. A green tick in History means you reached that day's points target.</p>
-<p><small>ShelbyTrack 0.3.0 · Helping you stay afloat.<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
+<button id="helpButton" class="newcheck">Help &amp; instructions</button>
+<p><small>EMerja 0.4.0<br>Data stays on this device. Clearing app data or uninstalling removes your records.</small></p></dialog>
+<dialog class="help" id="guide"><div class="line"><h2>Using EMerja</h2><button id="endHelp" aria-label="Close help">✕</button></div>
+<details open><summary>Set your daily goal</summary><p>Tap the pencil beside Daily score. Choose how many points make a successful day for you. Changes apply today and going forward.</p></details>
+<details><summary>Log a daily task</summary><p>Choose Add task, set an amount and give it a point value. Tap + each time you finish that amount. Tap − to undo one entry today. Tap a task name to edit or remove it.</p></details>
+<details><summary>Track a project over several days</summary><p>Choose Add project and set the points for the whole project. Tap Update and enter how much is complete in total.</p><p>For a 200-point project, reaching 25% earns 50 points. Getting to 40% tomorrow earns 30 more. Fractions carry forward until you earn a whole point.</p><p>To correct today’s entry, update it again. You can go back as far as yesterday’s progress. Tap the project name to rename or remove it. Its value locks once work is logged. Completed projects appear below the active list.</p></details>
+<details><summary>Use the checklists</summary><p>Open Start of day or End of day. Tick items as you go and use ⋯ to edit them. They reset at local midnight and don’t affect your score.</p></details>
+<details><summary>Read your calendar</summary><p>In History, a green tick means you met that day’s points goal. Tap a recorded date for details. Removing a task or project keeps its logged points. Your score starts fresh each day. Projects carry on.</p></details></dialog>
+<dialog id="projectDialog"><form id="projectForm">
+<div class="line"><h2 id="projectTitle"></h2><button type="button" id="projectClose" aria-label="Close">✕</button></div>
+<div id="projectText"></div><p id="preview" aria-live="polite"></p>
+<div class="line"><button id="projectDelete" type="button" class="danger">Remove</button><button class="primary" id="projectSave">Save</button></div>
+</form></dialog>
 <dialog id="modal"><form id="form"><div class="line"><h2 id="title"></h2><button type="button" id="cancel" aria-label="Close">✕</button></div><div id="fields"></div><div class="line"><button type="button" class="danger" id="remove">Delete task</button><button class="primary" id="save">Save</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id), key='daymark1', day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}, fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
@@ -129,11 +160,12 @@ try{
    if(!db?.days || !Array.isArray(db.tasks) || !Number.isInteger(db.goal))throw Error('Invalid data')
  }
 }catch(error){
- $('warn').textContent='Could not load your data. Close ShelbyTrack and try again. Your saved records have not been replaced.'
+ $('warn').textContent='Could not load your data. Close EMerja and try again. Your saved records have not been replaced.'
  $('daily').hidden=true
  throw error
 }
 db??={goal:100,tasks:[['Wash dishes','15 minutes',15],['Exercise','30 minutes',30],['Drink water','1 litre',10],['Read','20 minutes',20],['Tidy up','10 minutes',10]].map(([name,unit,points],id)=>({id,name,unit,points})),days:{}}
+db.projects??=[]
 let lastSaved=saved
 function persist(){
  const json=JSON.stringify(db)
@@ -260,11 +292,117 @@ function renderCalendar(){
   $('wins').textContent='✓ Goal reached on '+wins+(wins===1?' day':' days')
   $('past').innerHTML=Object.keys(db.days).filter(k=>k.startsWith(shownMonth+'-')&&k<=active).sort().reverse().map(k=>{let {logs,goal}=db.days[k];return '<details class="row" id="record-'+k+'"><summary>'+fmt(k)+' · <b>'+sum(logs)+' / '+goal+' pts</b></summary>'+(logs.map(l=>'<p>'+escapeText(l.name)+' '+escapeText(l.unit)+' · +'+l.points+' pts</p>').join('')||'<p>No tasks logged.</p>')+pastChecks(db.days[k])+'</details>'}).join('') || '<p class="empty">No days recorded this month.</p>'
 }
+// Store one snapshot per project per day. Cumulative whole points prevent
+// rounding drift even when the project's value is not divisible by 100.
+const earned=(p,percent)=>Math.floor(p.total*percent/100)
+const projectLog=(d,p)=>d.logs.find(l=>l.projectId===p.id)
+function renderProjects(d){
+  const activeRows=[],doneRows=[]
+  db.projects.forEach((p,i)=>{
+    const log=projectLog(d,p)
+    const done=p.percent===100
+    const text=done?'✓ Complete':p.percent+'%'
+    const row='<div class="project"><div class="line"><button class="name" data-config="'+i+'">'+escapeText(p.name)+'</button>'+
+      (done&&!log?'':'<button class="projectAction" data-report="'+i+'">'+(done?'Correct':'Update')+'</button>')+
+      '</div><div class="track"><div class="fill" style="width:'+p.percent+'%"></div></div><small>'+text+' · '+earned(p,p.percent)+' of '+p.total+' pts'+(log?' · +'+log.points+' today':'')+'</small></div>'
+    ;(done?doneRows:activeRows).push(row)
+  })
+  $('ongoing').innerHTML=activeRows.join('')||(doneRows.length?'':'<small>Working towards something bigger? Set a total and log your progress as a percentage.</small>')
+  $('finished').hidden=!doneRows.length
+  $('finishedCount').textContent='Completed ('+doneRows.length+')'
+  $('completeList').innerHTML=doneRows.join('')
+}
+function report(p,value){
+  const d=db.days[active],old=projectLog(d,p),base=old?.from??p.percent
+  if(!Number.isInteger(value)||value<base||value>100)return false
+  if(value===p.percent)return true
+  const log={projectId:p.id,name:old?.name??p.name,unit:base+'% → '+value+'%',from:base,to:value,
+    points:earned(p,value)-earned(p,base),total:p.total}
+  if(old)d.logs.splice(d.logs.indexOf(old),1)
+  if(value>base)d.logs.push(log)
+  p.percent=value
+  return true
+}
+function projectForm(p,progress=false){
+  rollover()
+  const openingDay=active
+  const modal=$('projectDialog'),form=$('projectForm')
+  const log=p&&projectLog(db.days[active],p)
+  const base=log?.from??p?.percent??0
+  $('projectTitle').textContent=progress?'Update progress':p?'Edit project':'Add project'
+  $('projectSave').textContent=progress?'Save progress':p?'Save changes':'Add project'
+  $('projectDelete').style.display=p&&!progress?'flex':'none'
+  $('preview').textContent=''
+  $('projectText').innerHTML=progress?
+    '<p><b>'+escapeText(p.name)+'</b></p><p>Starting point today: '+base+'% · '+p.total+' pts total</p>'+
+    '<label for="pct">Total completed (%)</label><input id="pct" type="number" inputmode="numeric" required min="'+base+'" max="100" step="1">'+
+    '<input id="slide" type="range" aria-label="Total percentage complete" min="'+base+'" max="100" step="1">':
+    '<label for="pname">Project name</label><input id="pname" required maxlength="80" placeholder="Organise the spare room">'+
+    '<label for="total">Points for the whole project</label><input id="total" type="number" inputmode="numeric" min="1" max="99999" required>'+
+    '<p><small>'+(p?.percent?'The total is fixed to preserve points already earned.':'Report progress each day to earn a share of these points.')+'</small></p>'
+  if(progress){
+    const pct=$('pct'),slide=$('slide')
+    const preview=()=>{
+      const n=pct.valueAsNumber
+      if(!Number.isInteger(n)||n<base||n>100){
+        $('preview').textContent='Enter a whole percentage from '+base+' to 100.'
+        return
+      }
+      slide.value=n
+      const amount=earned(p,n)-earned(p,base)
+      $('preview').textContent='From this project today: '+amount+' pts. Daily score after saving: '+(sum(db.days[active].logs)-(log?.points??0)+amount)+' pts.'
+    }
+    pct.value=p.percent
+    pct.oninput=preview
+    slide.oninput=()=>{pct.value=slide.value;preview()}
+    preview()
+  }else{
+    $('pname').value=p?.name??''
+    $('pname').oninput=()=>$('pname').setCustomValidity('')
+    $('total').value=p?.total??100
+    $('total').disabled=!!p?.percent
+  }
+  $('projectDelete').onclick=()=>{
+    if(confirm('Remove this project? Its recorded points and history will stay.')){
+      db.projects=db.projects.filter(x=>x!==p)
+      modal.close();render()
+    }
+  }
+  form.onsubmit=e=>{
+    e.preventDefault()
+    rollover()
+    if(progress){
+      if(openingDay!==active){modal.close();projectForm(p,true);return}
+      if(!report(p,$('pct').valueAsNumber))return
+      if(p.percent===100)$('finished').open=true
+    }else{
+      const name=$('pname').value.trim(),total=Number($('total').value)
+      if(!name){$('pname').setCustomValidity('Enter a project name.');$('pname').reportValidity();return}
+      if(!Number.isInteger(total)||total<1||total>99999)return
+      if(p){p.name=name;if(!p.percent)p.total=total}
+      else db.projects.push({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name,total,percent:0})
+    }
+    modal.close();render()
+  }
+  modal.showModal()
+}
+$('projectList').onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const {config,report}=b.dataset
+  projectForm(db.projects[config??report],report!=null)
+}
+$('addProject').onclick=()=>projectForm()
+$('projectClose').onclick=()=>$('projectDialog').close()
+$('helpButton').onclick=()=>{$('options').close();$('guide').showModal()}
+$('endHelp').onclick=()=>$('guide').close()
+
 function render(){
 if(shownMonth===active.slice(0,7))shownMonth=day().slice(0,7)
 active=day()
 let d=db.days[active]??={goal:db.goal,logs:[]},score=sum(d.logs)
 checklist(d)
+renderProjects(d)
 $('date').textContent=fmt(active).replace(/,? \d{4}$/,'')
 $('heading').textContent=historyOpen?'History':'Today'
 $('daily').hidden=historyOpen;$('historyView').hidden=!historyOpen
@@ -312,4 +450,4 @@ function rollover(){if(day()!==active)render()}
 setInterval(rollover,10000);document.addEventListener('visibilitychange',rollover)
 
 render()
-</script></html>
+</script></body></html>

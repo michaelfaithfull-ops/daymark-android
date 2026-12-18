@@ -71,7 +71,7 @@ public final class MainActivity extends Activity {
                                       "text/html", "UTF-8", null);
         } catch (IOException | RuntimeException failure) {
             TextView warning = new TextView(this);
-            warning.setText("ShelbyTrack could not open. Check free space and Android System WebView, then retry. Clearing app storage will erase your history.");
+            warning.setText("EMerja could not open. Check free space and Android System WebView, then retry. Clearing app storage will erase your history.");
             warning.setPadding(48, 160, 48, 48);
             setContentView(warning);
         }

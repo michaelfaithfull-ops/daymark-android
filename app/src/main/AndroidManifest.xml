@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="ShelbyTrack" android:icon="@drawable/daymark"
+    <application android:label="EMerja" android:icon="@drawable/daymark"
         android:allowBackup="false" android:fullBackupContent="false"
         android:dataExtractionRules="@xml/backup_rules" android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
