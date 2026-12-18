@@ -1,5 +1,7 @@
 # EMerja for Android
 
+Version 0.7.0 adds custom Daily Essentials checklists between Start of day and End of day. Choose Add checklist, name the list and tap Add item. Edit checklist lets you rename or delete a custom list. Each item has its own schedule. Previous days retain their original checklist names and ticks.
+
 Version 0.6.1 labels the picker **Choose icon**. Screen readers announce each icon name and the current selection.
 
 Version 0.6.0 adds 32 locally drawn icons for Daily Wins. Tap Choose icon below the win name to choose one, or select Automatic for name-based suggestions. Existing wins use Automatic. Manual choices survive renaming.
@@ -37,4 +39,4 @@ For developers with SDK 36, Gradle 8.13 and JDK 17 installed, run `gradle :app:a
 
 The Android app packages the interface locally, requests no permissions and blocks WebView network access. The base URL is an inert origin for an in-memory HTML document. The app stores a JSON snapshot in app-private SQLite and disables automatic backup. An in-place Android update reuses the Daymark database. Browser data stays separate. Clearing storage or uninstalling removes records. Manual export and restore are pending. No analytics, ads, login, remote server or GitHub Actions.
 
-This is development source. Versions 0.1.0 and 0.2.0 were built on Windows. Version 0.6.1 still needs device testing. The original package ID, database name, scripts and key paths are retained for updates. Device testing and production signing remain outstanding. Keep signing credentials and personal records outside this repository.
+This is development source. Versions 0.1.0 and 0.2.0 were built on Windows. Version 0.7.0 still needs device testing. The original package ID, database name, scripts and key paths are retained for updates. Device testing and production signing remain outstanding. Keep signing credentials and personal records outside this repository.

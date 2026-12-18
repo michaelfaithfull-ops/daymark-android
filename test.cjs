@@ -13,7 +13,7 @@ class Clock extends Date {
 function launch(){
   const nodes={}
   const document={addEventListener(){},getElementById(id){
-    return nodes[id]??={style:{},classList:{toggle(){}},showModal(){},close(){},focus(){}}
+    return nodes[id]??={style:{},classList:{toggle(){}},showModal(){},close(){},focus(){},querySelector(){return {focus(){}}},setCustomValidity(v){this.error=v},reportValidity(){}}
   }}
   const DaymarkStore={read:()=>saved,save(json){if(failed)return false;saved=json;return true}}
   const context=vm.createContext({DaymarkStore,Date:Clock,document,confirm:()=>true,setInterval(){}})
@@ -220,3 +220,32 @@ run(`openForm(db.tasks.at(-1));$('choices').onclick({target:{closest:()=>({datas
 assert.equal(run("db.tasks.at(-1).icon"),'auto')
 assert.equal(run("iconKey('Exercise','auto')"),'weights')
 console.log('Passed all 32 icon choices, suggestions, manual persistence, rename and automatic reset.')
+
+saved=''
+date='2027-01-04T19:00:00'
+run=launch()
+run(`$('addList').onclick();$('listName').value=' Start of day '`+submit)
+assert.match(run("$('listName').error"),/different/)
+run("$('listName').value='Work <bag>'"+submit)
+run("const first=Object.keys(db.customLists)[0];editCheck(first,-1);$('checkName').value='Keys';$('work').onclick();$('limit').value=1"+submit)
+run("changeCheck(first,0,true);listForm();$('listName').value='Gym'"+submit)
+run("const second=Object.keys(db.customLists)[1];editCheck(second,-1);$('checkName').value='Keys'"+submit)
+assert.equal(run('db.days[active].checks[second][0].done'),false)
+assert.match(run('$(first).innerHTML'),/Work &lt;bag&gt;/)
+assert.equal(run("$('score').textContent"),0)
+run=launch()
+run("const [first,second]=Object.keys(db.customLists)")
+assert.equal(run('db.days[active].checks[first][0].done'),true)
+const previousDay=JSON.parse(saved).days['2027-01-04']
+date='2027-01-05T08:00:00'
+run("rollover();listForm(first);$('listName').value='New name'"+submit)
+assert.match(run('$(first).innerHTML'),/Ended/)
+assert.equal(run('db.days[active].checks[second].length'),1)
+run("listForm(first);$('remove').onclick()")
+assert.equal(run('db.lists[first]'),undefined)
+assert.equal(run('db.days[active].checks[first]'),undefined)
+assert.deepEqual(JSON.parse(saved).days['2027-01-04'],previousDay)
+run=launch()
+assert.match(run("pastChecks(db.days['2027-01-04'])"),/Work &lt;bag&gt; · 1 of 1.*✓ Keys/)
+assert.equal(run('Object.values(db.customLists).join()'),'Gym')
+console.log('Passed custom checklist creation, duplicate protection, schedules, independent ticks, restart, rename, deletion and history.')
